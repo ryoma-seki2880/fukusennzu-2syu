@@ -21,7 +21,9 @@ header .sp{flex:1}
 select,button,option{font:inherit;color:#1a1a1a;background-color:#fff;-webkit-text-fill-color:currentColor}
 .tb.primary{-webkit-text-fill-color:#fff}
 #sel{font-size:15px;padding:6px 8px;border:1px solid var(--line);border-radius:8px;background:#fff;font-weight:700}
+.cond ol.sk{margin:0 0 6px;padding-left:20px;line-height:1.75;font-size:14px}.cond ol.sk>li{margin:3px 0}.cond ol.sk ul{margin:2px 0;padding-left:18px}
 .hbtn{border:1px solid var(--line);background:#fff;border-radius:8px;padding:6px 10px;font-size:14px;white-space:nowrap;flex:0 0 auto}
+@media (max-width:430px){.hbtn{padding:6px 7px;font-size:13px}.examtag{font-size:13px;padding:5px 7px}}
 #main{flex:1 1 auto;display:flex;flex-direction:column;min-height:0}
 #stage{flex:1 1 auto;position:relative;min-width:0;min-height:0;background:#fff}
 #svg{position:absolute;inset:0;width:100%;height:100%;touch-action:none;display:block}
@@ -127,6 +129,56 @@ details.box li{margin:3px 0}
 #mini .grip::before{content:"";position:absolute;inset:3px;border-radius:6px;background:#eef2f8;border:1px solid #cfd6e2}
 #mini.fold .grip{display:none}
 #mini.resizing{transition:none;box-shadow:0 0 0 2px var(--acc),0 3px 12px rgba(0,0,0,.18)}
+
+/* 試験モード */
+.examtag{display:none;align-items:center;gap:6px;background:#fff1e6;border:1px solid #f3c79b;color:#8a4500;border-radius:8px;padding:4px 9px;font-size:13px;font-weight:800;white-space:nowrap}
+body.exam .examtag{display:inline-flex}
+body.exam #sel,body.exam #bAns{display:none}
+body.exam header h1{display:none}
+.examtag.over{background:#fdeaea;border-color:#f0b4b4;color:#b42318}
+.exbox{background:#fff;border:2px solid #f3c79b;border-radius:16px;padding:16px;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.exbox p{margin:0;flex:1 1 260px;font-size:14px;line-height:1.7}
+.bigbtn{border:none;background:linear-gradient(135deg,#d9480f,#f08c00);color:#fff;font-weight:800;font-size:16px;border-radius:12px;padding:14px 20px;box-shadow:0 3px 10px rgba(217,72,15,.25);-webkit-text-fill-color:#fff}
+.bigbtn.sub{background:#fff;color:#8a4500;border:2px solid #f3c79b;box-shadow:none;-webkit-text-fill-color:#8a4500}
+.hist{width:100%;font-size:12.5px;color:var(--sub);display:flex;flex-wrap:wrap;gap:6px}
+.hist span{background:#f6f7f9;border:1px solid var(--line);border-radius:20px;padding:2px 9px}
+.ov{position:fixed;inset:0;z-index:45;background:var(--bg);overflow-y:auto;-webkit-overflow-scrolling:touch;-webkit-user-select:text;user-select:text;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+.ov.hide{display:none}
+.ovh{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.ovh h2{font-size:20px;margin:0;flex:1}
+.lead{font-size:14px;line-height:1.75;margin:0 0 12px}
+.panel{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:12px}
+.panel h3{font-size:15px;margin:0 0 8px}
+.figwrap svg{width:100%;height:auto;display:block;border-radius:8px;background:#fff}
+.figs{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media (max-width:700px){.figs{grid-template-columns:1fr}}
+.figs .cap{font-size:12.5px;font-weight:800;margin:0 0 4px}
+.jq{background:#fff;border:1px solid var(--line);border-radius:14px;padding:11px 12px;margin-bottom:9px}
+.jq .t{display:flex;gap:8px;align-items:center;font-weight:800;font-size:14.5px;flex-wrap:wrap}
+.jq .num{display:inline-flex;width:26px;height:26px;border-radius:50%;background:#1f5fbf;color:#fff;font-size:14px;align-items:center;justify-content:center;flex:0 0 auto}
+.mchip{font-size:11.5px;font-weight:800;border-radius:20px;padding:2px 9px;border:1px solid}
+.mchip.S{color:#5b3cc4;border-color:#cbbdf5;background:#f4f0ff}
+.mchip.C{color:#0b6e75;border-color:#9fd8dc;background:#ebf8f9}
+.opts{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;align-items:center}
+.opts .lb{font-size:12.5px;color:var(--sub);font-weight:700;min-width:34px}
+.opt{min-width:52px;height:40px;border-radius:10px;border:1.5px solid var(--line);background:#fff;font-weight:800;font-size:15px;padding:0 10px;-webkit-text-fill-color:currentColor}
+.opt.on{border-color:#1f5fbf;background:#e8f0fd;color:#1f4fa0}
+.hintb{border:none;background:none;color:#1f5fbf;font-size:12.5px;font-weight:700;padding:4px 0;margin-top:4px;text-decoration:underline;-webkit-text-fill-color:#1f5fbf}
+.hinttx{font-size:13px;color:#374151;margin-top:2px}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0 6px}
+.actions button{flex:1 1 180px}
+.verd{border-radius:14px;padding:14px 16px;margin-bottom:12px;color:#fff}
+.verd.ok{background:linear-gradient(135deg,#17803d,#2fa35a)}
+.verd.ng{background:linear-gradient(135deg,#b42318,#d9480f)}
+.verd .big{font-size:24px;font-weight:900}
+.verd .row{display:flex;gap:14px;flex-wrap:wrap;margin-top:6px;font-size:14px;font-weight:700}
+table.res{width:100%;border-collapse:collapse;font-size:13.5px}
+table.res th,table.res td{border-bottom:1px solid #eceef2;padding:7px 6px;text-align:left;vertical-align:top}
+table.res th{font-size:12px;color:var(--sub)}
+.ok2{color:#17803d;font-weight:800}.ng2{color:#b42318;font-weight:800}
+.mat{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+.mat ul{margin:4px 0 0;padding-left:18px;font-size:13.5px;line-height:1.7}
+.src{font-size:12px;color:var(--sub);margin-top:6px}
 </style>
 </head>
 <body>
@@ -141,16 +193,25 @@ details.box li{margin:3px 0}
   </div>
 
   <div class="sec">
-    <h3><span class="n">1</span>問題を選ぶ</h3>
+    <h3><span class="n">1</span>試験モード</h3>
+    <div class="exbox">
+      <p>13問の中から<b>ランダムに1問</b>出題します。「正解」は見られません。複線図を描いて「解答する」を押すと、続けて各接続箇所の<b>差込形コネクタの種類</b>や<b>リングスリーブのサイズ・刻印</b>を答える画面に進み、最後にまとめて採点します。</p>
+      <div style="display:flex;flex-direction:column;gap:8px"><button class="bigbtn" id="bExam">🎲 ランダムに出題して開始</button><button class="bigbtn sub" id="bResume" style="display:none">▶ 試験を再開</button></div>
+      <div class="hist" id="hist"></div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <h3><span class="n">2</span>練習モード（問題を選ぶ）</h3>
     <div class="grid" id="cards"></div>
   </div>
 
   <div class="sec">
-    <h3><span class="n">2</span>使い方とルール</h3>
+    <h3><span class="n">3</span>使い方とルール</h3>
 
     <details class="box" open><summary>✍️ 操作方法</summary><div class="in">
       <ol>
-        <li><b>問題を選ぶ</b>と、電源・器具・ジョイントボックス（点線）が置かれた画面になります。右上の「条件」でその問題の内容を確認できます。</li>
+        <li><b>問題を選ぶ</b>と、電源・器具・ジョイントボックス（点線）が置かれた画面になります。右上の「施工条件」で、その問題の施工条件（電線の色・太さ・接続方法など）を確認できます。</li>
         <li>下（スマホを横向きにすると右）の<b>色ボタン</b>で電線の色（黒・白・赤・緑）を選びます。</li>
         <li><b>1本指でなぞる</b>と線が引けます。端子（○）の近くで指を離すと、端子に吸い付きます。</li>
         <li><b>ジョイントボックスの中</b>で指を離すと接続点ができます。同じ接続点に別の線をつなぐと、その線どうしが「接続」されたことになります（●が接続点）。</li>
@@ -162,11 +223,29 @@ details.box li{margin:3px 0}
       <p style="margin:8px 0 0">描いた線は問題ごとにこの端末に自動で保存されます。続きはいつでも再開できます。</p>
     </div></details>
 
+    <details class="box"><summary>📝 試験モードの流れ</summary><div class="in">
+      <ol>
+        <li>「ランダムに出題して開始」で13問から1問が出題され、経過時間の計測が始まります（本番の技能試験は全体で40分）。</li>
+        <li>練習と同じ操作で複線図を描きます。試験モードでは「正解」ボタンは使えません。</li>
+        <li>描き終わったら <b>解答する</b>。確定すると複線図は変更できません。</li>
+        <li><b>接続方法の解答</b>：番号の付いた各接続箇所について、施工条件で指定された方法に従い、<b>差込形コネクタ</b>なら種類（2本用・3本用・4本用…）、<b>リングスリーブ</b>ならサイズ（小・中・大）と刻印（○・小・中・大）を選びます。</li>
+        <li><b>採点</b>：複線図の判定と接続方法の正誤、使う材料、解説のポイントが表示されます。</li>
+      </ol>
+      <p style="margin:8px 0 0"><b>リングスリーブの選び方（刻印）</b></p>
+      <ul>
+        <li>1.6mm×2本 → 小・<b>○</b></li>
+        <li>1.6mm×3〜4本、2.0mm×1本＋1.6mm×1〜2本、2.0mm×2本 → 小・<b>小</b></li>
+        <li>1.6mm×5〜6本、2.0mm×1本＋1.6mm×3〜5本、2.0mm×2本＋1.6mm×1〜3本 → 中・<b>中</b></li>
+      </ul>
+      <p style="margin:6px 0 0">差込形コネクタは、差し込む電線の本数に合ったもの（3本なら3本用）を使います。</p>
+      <p class="src">材料・接続材の数、解説のポイントは、ホーザン「第二種電工試験の虎」の候補問題解説に準拠しています。</p>
+    </div></details>
+
     <details class="box"><summary>✅ 判定の基準</summary><div class="in">
       <p style="margin:0">「判定」では、次の2点をチェックします。</p>
       <div class="okng">
         <div class="ok"><h4>① 結線（つながり方）</h4>すべての端子が正しい相手とつながっているか。<br>・つながっていない端子（未接続）<br>・つないではいけない線どうしの接続（誤接続）<br>・電源の黒と白がつながる（短絡）<br>を見つけて表示します。</div>
-        <div class="ok"><h4>② 電線の色</h4>・電源の<b>接地側</b>につながる線 → <b>白</b><br>・電源の<b>非接地側</b>につながる線 → <b>黒</b><br>・接地線 → <b>緑</b><br>・三相（No.4）：R相 赤、S相 白、T相 黒</div>
+        <div class="ok"><h4>② 電線の色</h4>・電源の<b>接地側</b>につながる線 → <b>白</b><br>・電源の<b>非接地側</b>につながる線 → <b>黒</b><br>・接地線 → <b>緑</b><br>・3路スイッチの 0 端子 → <b>黒</b><br>・三相（No.4）：R相 赤、S相 白、T相 黒</div>
       </div>
       <p style="margin:10px 0 4px"><b>正解として扱うもの</b>（電気的に同じになる結線）</p>
       <ul>
@@ -211,9 +290,10 @@ details.box li{margin:3px 0}
 <header>
   <button class="hbtn menu" id="bMenu" aria-label="問題一覧へ戻る">☰ 一覧</button>
   <h1>複線図練習 <span style="color:var(--sub);font-weight:600">R8 第二種</span></h1>
+  <span class="examtag" id="examTag">📝 試験 No.<span id="exNo">-</span>　⏱ <span id="timer">00:00</span></span>
   <select id="sel" aria-label="候補問題"></select>
   <span class="sp"></span>
-  <button class="hbtn" id="bInfo">条件</button>
+  <button class="hbtn" id="bInfo">施工条件</button>
   <button class="hbtn" id="bFit">全体</button>
 </header>
 <div id="wrap">
@@ -246,6 +326,7 @@ details.box li{margin:3px 0}
 </div>
 </div>
 
+<div id="ov" class="ov hide"><div class="tw" id="ovBody"></div></div>
 <div id="sheet"><div class="hd"><b id="shTitle">結果</b><button class="hbtn" id="shClose">閉じる</button></div><div class="bd" id="shBody"></div></div>
 <div id="modal"><div class="box"><div id="mText">この問題の線をすべて消しますか？</div><div class="row"><button id="mNo">やめる</button><button class="danger" id="mYes">消す</button></div></div></div>
 <div class="toast" id="toast"></div>
@@ -471,6 +552,53 @@ P.push({no:13,title:"自動点滅器",
  nets:[{role:"N",J1:["P.N"],J2:["r1.a","o1.a","ab.2"],direct:[["ab.2","l1.a"]]},{role:"L",J1:["P.L","s1.a"],J2:["ab.1","o1.b"]},
   {n:"スイッチイ→ランプレセプタクルイ",c:"r",J1:["s1.b"],J2:["r1.b"]},{n:"自動点滅器3→屋外灯ロ",c:"k",direct:[["ab.3","l1.b"]]},{role:"E",direct:[["o1.e","ed.e"]]}]});
 
+/* ============ 材料・接続方法（ホーザン「電工試験の虎」候補問題解説に準拠） ============ */
+// g20：2.0mm のケーブル区間、conn：ボックスごとの接続方法（S=リングスリーブ、C=差込形コネクタ）、ov：回路ごとの例外
+const EXTRA={
+1:{hz:{"J1|J2":{n3:"k",n4:"r"},"L0|J1":{"s1.b":"w","s2.b":"k","s3.b":"w"}},g20t:"電源→左ボックス（EM-EEF2.0-2C）",g20:["P|J1"],conn:{J1:"S",J2:"C"},mat:{"電線":["VVF1.6-2C 900mm×2本","VVF1.6-3C 350mm","EM-EEF2.0-2C 250mm"],"器具":["ランプレセプタクル","引掛シーリング（角形）","埋込連用取付枠","単極スイッチ（埋込形）×2","位置表示灯内蔵スイッチ（埋込形）"],"接続材":["差込形コネクタ 2本用×2","差込形コネクタ 3本用×1","リングスリーブ 小×5"]},
+  pts:["3灯3点滅回路。イ・ロ・ハのスイッチへは非接地側1本と返り線3本の計4本が行くので、VVF1.6-2Cを2本使う。","接地側（白）は負荷へ、非接地側（黒）はスイッチへ。スイッチから負荷への返り線は色の指定がないので、残った色を使う。"]},
+2:{g20t:"電源→左ボックス（VVF2.0-2C）",g20:["P|J1"],conn:{J1:"S",J2:"C"},mat:{"電線":["VVF1.6-2C 1250mm","VVF1.6-3C 800mm","VVF2.0-2C 250mm"],"器具":["ランプレセプタクル","埋込連用取付枠","単極スイッチ（埋込形）","コンセント（埋込形）","パイロットランプ（埋込形）","ダブルコンセント"],"接続材":["差込形コネクタ 3本用×2","差込形コネクタ 4本用×1","リングスリーブ 小×3"]},
+  pts:["パイロットランプは常時点灯なので、スイッチを通さず電源の黒・白に直接つなぐ（電源と並列）。","接地側（白）はコンセントと負荷へ、非接地側（黒）はコンセントとスイッチへ。"]},
+3:{g20t:"電源→左ボックス（VVF2.0-2C）",g20:["P|J1"],conn:{J1:"S",J2:"C"},mat:{"電線":["VVF1.6-2C 1650mm","VVF1.6-3C 350mm","VVF2.0-2C 250mm","IV1.6（緑）150mm"],"器具":["ランプレセプタクル","引掛シーリング（角形）","埋込連用取付枠","単極スイッチ（埋込形）","接地極付コンセント（埋込形）","ブロック端子 6P（タイムスイッチ代用）"],"接続材":["差込形コネクタ 2本用×1","差込形コネクタ 3本用×1","差込形コネクタ 4本用×1","リングスリーブ 小×3"]},
+  pts:["タイムスイッチは端子台で代用し、S1・S2・L1 の3端子に計4本をつなぐ。","S1＝黒（電源の非接地側）、S2＝白2本（電源の接地側と負荷へ）、L1＝黒（負荷へ）。"]},
+4:{g20t:"B→右ボックス（VVF2.0-2C）、BE→左ボックス→電動機（VVF2.0-3C）",g20:["P|J2","Q|J1","m1|J1"],conn:{J1:"C",J2:"S"},mat:{"電線":["VVF1.6-2C 850mm","VVF1.6-3C 500mm","VVF2.0-2C 450mm","VVF2.0-3C 550mm"],"器具":["ランプレセプタクル（電源表示灯）","引掛シーリング（角形）","埋込連用取付枠","単極スイッチ（埋込形）","コンセント（埋込形）","ブロック端子 6P（電動機代用）"],"接続材":["差込形コネクタ 2本用×1","差込形コネクタ 3本用×2","リングスリーブ 小×3"]},
+  pts:["単相100V回路と三相200V回路がある。100V側は N 端子が接地側、L 端子が非接地側。","三相側は電源の3本を電動機へ。電源表示灯（ランプレセプタクル）はスイッチを通さず直接つなぎ、電源と同じ色の線を使う。三相の色は施工条件に従う。"]},
+5:{hz:{"L0|J1":{"s1.b":"w","s2.b":"k"}},g20t:"B→ボックス（VVF2.0-2C）、BE→20A250Vコンセント（VVF2.0-3C）",g20:["P|J1"],conn:{J1:"S"},ov:{N:"C"},cabPal:{"Q|o2":["k","r","g"]},mat:{"電線":["VVF1.6-2C 1650mm","VVF2.0-2C 350mm","VVF2.0-3C（赤・黒・緑）350mm"],"器具":["ランプレセプタクル","埋込連用取付枠","単極スイッチ（埋込形）×2","コンセント（埋込形）","ブロック端子 6P","接地極付コンセント 20A250V"],"接続材":["差込形コネクタ 4本用×1","リングスリーブ 小×3"]},
+  pts:["単相100V回路と単相200V回路がある。200V側の電源端子には黒と赤を使う（極性がないのでどちらでもよい）。","接地端子には必ず緑の線を使う。100V側は N が接地側、L が非接地側。"]},
+6:{g20t:"電源→右ボックス（VVF2.0-2C）",g20:["P|J2"],conn:{J1:"C",J2:"S"},mat:{"電線":["VVF1.6-2C 850mm","VVF1.6-3C 1050mm","VVF2.0-2C 250mm"],"器具":["引掛シーリング（角形）","埋込連用取付枠×2","コンセント（露出形）","3路スイッチ（埋込形）×2"],"接続材":["差込形コネクタ 2本用×2","差込形コネクタ 3本用×2","リングスリーブ 小×4"]},
+  pts:["2個の3路スイッチは 1・3 端子を向かい合わせて描くと分かりやすい。","両方の 0 端子には必ず黒を使う（片方は電源の非接地側、もう片方は器具へ）。1・3 端子どうしは黒以外の線でつなぐ。"]},
+7:{hz:{"w4|J2":{"w4.2":"k","w4.4":"w","w4.1":"k","w4.3":"w"}},g20t:"電源→左ボックス（VVF2.0-2C）",g20:["P|J1"],conn:{J1:"S",J2:"C"},mat:{"電線":["VVF1.6-2C 1400mm","VVF1.6-3C 1150mm","VVF2.0-2C 250mm"],"器具":["アウトレットボックス","埋込連用取付枠","ランプレセプタクル","3路スイッチ（埋込形）×2","4路スイッチ（埋込形）","ゴムブッシング（19）×3","ゴムブッシング（25）×2"],"接続材":["差込形コネクタ 2本用×4","差込形コネクタ 3本用×2","リングスリーブ 小×4"]},
+  pts:["4路スイッチを2つの3路スイッチの間に描く。4路の 2・4 を一方の3路の 1・3 へ、4路の 1・3 をもう一方の3路の 1・3 へ。","電源に直接つながる線と3路の 0 端子の線（黒）以外は色の指定がない。"]},
+8:{g20t:"電源→アウトレットボックス（VVR2.0-2C）",g20:["P|J1"],conn:{J1:"S"},ov:{N:"C",L:"C"},mat:{"電線":["VVF1.6-2C 1100mm×2本","VVR2.0-2C 300mm"],"器具":["アウトレットボックス","ランプレセプタクル","引掛シーリング（丸形）","ブロック端子 6P（リモコンリレー代用）","ゴムブッシング（19）×2","ゴムブッシング（25）×3"],"接続材":["差込形コネクタ 4本用×2","リングスリーブ 小×3"]},
+  pts:["リモコンリレーは端子台で代用し、スイッチと同じように配線する。非接地側からは必ず黒をつなぐ。","イ・ロ・ハのリレーからそれぞれ VVF1.6-2C を1本ずつ（計3本）使う。リレーにつながるケーブルの本数は施工条件で必ず確認する。"]},
+9:{g20t:"電源→右ボックス、右ボックス→EETコンセント（VVF2.0-2C）",g20:["P|J2","o1|J2"],conn:{J1:"C",J2:"S"},mat:{"電線":["VVF1.6-2C 1250mm","VVF1.6-3C 350mm","VVF2.0-2C 600mm","IV1.6（緑）150mm"],"器具":["ランプレセプタクル","引掛シーリング（丸形）","埋込連用取付枠","単極スイッチ（埋込形）","接地極付接地端子付コンセント"],"接続材":["差込形コネクタ 2本用×2","差込形コネクタ 3本用×1","リングスリーブ 小×1","リングスリーブ 中×2"]},
+  pts:["接地極付接地端子付コンセント（EET）には接地線を直接つなぐ。","施工省略の2口コンセントへは EET から渡り線でつなぐ。右ボックスは 2.0mm が2本入るので中スリーブになる箇所がある。"]},
+10:{g20t:"B→ボックス（VVF2.0-2C）",g20:["P|J1"],conn:{J1:"S"},ov:{2:"C"},mat:{"電線":["VVF1.6-2C 650mm","VVF1.6-3C 450mm","VVF2.0-2C 300mm"],"器具":["ランプレセプタクル","引掛シーリング（角形）","埋込連用取付枠","単極スイッチ（埋込形）","コンセント（埋込形）","パイロットランプ（埋込形）","配線用遮断器"],"接続材":["差込形コネクタ 3本用×1","リングスリーブ 小×1","リングスリーブ 中×1"]},
+  pts:["同時点滅のパイロットランプは器具（負荷）と同じようにつなぐ：電源の接地側と、スイッチから器具への返り線の間。","パイロットランプには常時点灯・同時点滅・異時点滅の3種類があるので、どれかを確認する。"]},
+11:{g20t:"電源→アウトレットボックス（VVF2.0-2C）",g20:["P|J1"],conn:{J1:"S"},ov:{2:"C",3:"C"},mat:{"電線":["VVF1.6-2C 1200mm","VVF2.0-2C 250mm","IV1.6（黒）550mm","IV1.6（白）450mm","IV1.6（赤）450mm"],"器具":["アウトレットボックス","ねじなしボックスコネクタ（E19用）","絶縁ブッシング","ねじなし電線管（E19）","ランプレセプタクル","引掛シーリング（角形）","埋込連用取付枠","単極スイッチ（埋込形）×2","コンセント（埋込形）","ゴムブッシング（19）×2","ゴムブッシング（25）×2"],"接続材":["差込形コネクタ 2本用×2","リングスリーブ 小×1","リングスリーブ 中×1"]},
+  pts:["金属管（E19）に通す電線は IV 線（黒・白・赤）。複線図にも IV と書く。","アウトレットボックスの線を通す穴の位置は決まっているので、単線図をよく確認する。"]},
+12:{hz:{"J1|J2":{n2:"k",n3:"r"}},g20t:"電源→右のアウトレットボックス（VVF2.0-2C）",g20:["P|J2"],conn:{J1:"C",J2:"S"},mat:{"電線":["VVF1.6-2C 1000mm","VVF1.6-3C 350mm","VVF2.0-2C 250mm","IV1.6（黒）500mm","IV1.6（白）400mm","IV1.6（赤）400mm"],"器具":["アウトレットボックス","ランプレセプタクル","引掛シーリング（角形）","埋込連用取付枠","単極スイッチ（埋込形）×2","コンセント（埋込形）","PF管用ボックスコネクタ","ゴムブッシング（19）×3","合成樹脂製可とう電線管（PF管）"],"接続材":["差込形コネクタ 2本用×2","差込形コネクタ 3本用×1","リングスリーブ 小×4"]},
+  pts:["PF管に通す電線は IV 線（黒・白・赤）。複線図にも IV と書く。","アウトレットボックスの穴の位置は単線図で確認する。"]},
+13:{g20t:"電源→左ボックス（VVF2.0-2C）",g20:["P|J1"],conn:{J1:"S",J2:"C"},mat:{"電線":["VVF1.6-2C 1400mm","VVF1.6-3C 350mm","VVF2.0-2C 250mm","VVR1.6-2C 250mm","IV1.6（緑）150mm"],"器具":["ランプレセプタクル","埋込連用取付枠","単極スイッチ（埋込形）","接地極付コンセント（埋込形）","ブロック端子 6P（自動点滅器代用）"],"接続材":["差込形コネクタ 2本用×1","差込形コネクタ 3本用×1","差込形コネクタ 4本用×1","リングスリーブ 小×3"]},
+  pts:["自動点滅器は端子台で代用し、3か所に計4本をつなぐ：1＝黒（電源の非接地側）、2＝白2本（電源の接地側と器具へ）、3＝黒（器具へ）。","屋外灯へは自動点滅器から VVR1.6-2C でつなぐ。"]}
+};
+// リングスリーブの選び方（1.6mm と 2.0mm の本数から）
+function sleeveFor(n16,n20){
+  if(n20===0){if(n16===2)return["小","○"];if(n16<=4)return["小","小"];if(n16<=6)return["中","中"];return["大","大"];}
+  if(n20===1){if(n16<=2)return["小","小"];if(n16<=5)return["中","中"];return["大","大"];}
+  if(n20===2){if(n16===0)return["小","小"];if(n16<=3)return["中","中"];return["大","大"];}
+  if(n20<=4&&n16===0)return["中","中"];return["大","大"];}
+// 正解図の接続点ごとの情報（ボックス、回路、電線の本数と太さ、接続方法と正解）
+function jointInfo(p){const ex=EXTRA[p.no]||{};const {segs,joints}=modelSegs(p);const J={};
+  segs.forEach(g=>{[g.a,g.b].forEach(id=>{if(id.startsWith("T:"))return;const box=id.slice(1).split("_")[0];const g20=(ex.g20||[]).includes(g.cab);
+    const j=J[id]=J[id]||{id,box,ni:g.net,n16:0,n20:0};if(g20)j.n20++;else j.n16++;});});
+  const list=Object.values(J).map(j=>{const n=p.nets[j.ni];const ov=ex.ov||{};let m=(ex.conn||{})[j.box]||"S";if(ov[n.role]!=null)m=ov[n.role];if(ov[j.ni]!=null)m=ov[j.ni];
+    const pos=joints.find(q=>q.id===j.id);const tot=j.n16+j.n20;
+    return Object.assign(j,{name:netName(n),method:m,ans:m==="C"?tot+"本用":sleeveFor(j.n16,j.n20).join("・"),x:pos.x,y:pos.y});});
+  const bi=b=>p.boxes.findIndex(x=>x.id===b);list.sort((a,b)=>bi(a.box)-bi(b.box)||a.ni-b.ni);return list;}
+function boxName(p,id){const i=p.boxes.findIndex(b=>b.id===id);const b=p.boxes[i];const kind=b.type==="jb"?"ジョイントボックス":"アウトレットボックス";
+  if(p.boxes.length===1)return kind;const xs=p.boxes.map(q=>q.x);const pos=b.x===Math.min(...xs)?"左":b.x===Math.max(...xs)?"右":"中央";return pos+"の"+kind;}
+
 /* ============ 問題の展開 ============ */
 function bboxOf(c,terms){const x=c.x,y=c.y;let b;
   switch(c.t){case"ceilK":b=[x-50,y-28,x+50,y+28];break;case"ceilM":b=[x-34,y-34,x+34,y+34];break;case"R":b=[x-42,y-42,x+42,y+42];break;
@@ -539,14 +667,142 @@ function modelSegs(p){
   const FIX={N:"w",L:"k",E:"g",R:"r",S:"w",T:"k"};const cabs={};
   segs.forEach(sg=>{if(sg.cab)(cabs[sg.cab]=cabs[sg.cab]||[]).push(sg);});
   for(const k in cabs){const ws=cabs[k];const nonE=ws.filter(w=>p.nets[w.net].role!=="E");const m=nonE.length;
-    const pal=m<=1?["k","w"]:m===2?["k","w"]:m===3?["k","w","r"]:m===4?["k","w","k","w"]:m===5?["k","w","r","k","w"]:["k","w","r","k","w","r"];
+    const cp=((EXTRA[p.no]||{}).cabPal||{})[k];
+    const pal=cp?cp.filter(c=>c!=="g"):m<=1?["k","w"]:m===2?["k","w"]:m===3?["k","w","r"]:m===4?["k","w","k","w"]:m===5?["k","w","r","k","w"]:["k","w","r","k","w","r"];
     const left=pal.slice();const take=c=>{const i=left.indexOf(c);if(i>=0){left.splice(i,1);return c;}return null;};
     ws.forEach(w=>{const r=p.nets[w.net].role;if(r==="E")w.c="g";else if(FIX[r])w.c=take(FIX[r])||FIX[r];});
-    ws.forEach(w=>{if(w.c)return;w.c=take("r")||take("k")||take("w")||"r";});}
+    // 3路スイッチの 0 端子につながる線は黒
+    const is0=w=>[w.a,w.b].some(id=>{if(!id.startsWith("T:"))return false;const t=B.terms[id.slice(2)];return t&&t.k==="0"&&B.compById[t.comp].c.t==="W3";});
+    ws.forEach(w=>{if(!w.c&&is0(w))w.c=take("k")||null;});
+    ws.forEach(w=>{if(w.c)return;w.c=cp?(left.shift()||"r"):(take("r")||take("k")||take("w")||"r");});}
+  // ホーザン「第二種電工試験の虎」の複線図と同じ色分けにそろえる
+  const HZ=(EXTRA[p.no]||{}).hz||{};segs.forEach(sg=>{const o=sg.cab&&HZ[sg.cab];if(!o)return;const t=[sg.a,sg.b].find(x=>x.startsWith("T:"));const c=(t&&o[t.slice(2)])||o["n"+sg.net];if(c)sg.c=c;});
   // 渡り線は同じ位置でボックスへ出る同じ回路の線と同色
   segs.forEach(sg=>{if(sg.c)return;const anc=segs.find(o=>o.cab&&o.net===sg.net&&o.loc===sg.jmp&&o.c);sg.c=anc?anc.c:netColor(p.nets[sg.net]);});
-  routeAll(segs,B,{loc,boxes:p.boxes});
+  if(!hzApply(p,segs,joints,B))routeAll(segs,B,{loc,boxes:p.boxes});
   return{segs,joints,loc};
+}
+const HZR={"1":{"jp":{"MJ1_0":[400,228],"MJ1_3":[488,280],"MJ1_2":[460,296],"MJ1_4":[504,312],"MJ1_1":[376,344],"MJ2_0":[672,244],"MJ2_4":[792,328],"MJ2_3":[724,276]},"pts":[[[146,256],[148,252],[148,228],[400,228]],[[400,85],[400,88],[400,228]],[[700,104],[700,108],[700,244],[672,244]],[[675,563],[676,560],[672,560],[672,244]],[[400,228],[672,228],[672,244]],[[146,307],[148,308],[376,308],[376,344]],[[393,527],[392,528],[392,532],[376,532],[376,344]],[[393,527],[392,528],[388,528],[388,604],[392,604],[393,602]],[[393,602],[392,604],[392,684],[391,682]],[[471,527],[472,528],[496,528],[496,328],[460,328],[460,296]],[[460,85],[460,88],[460,296]],[[471,602],[472,604],[488,604],[488,280]],[[744,104],[744,108],[744,276],[724,276]],[[488,280],[708,280],[708,276],[724,276]],[[469,682],[468,684],[504,684],[504,312]],[[791,563],[792,560],[792,328]],[[504,312],[792,312],[792,328]]]},"2":{"jp":{"MJ1_1":[400,308],"MJ1_2":[428,260],"MJ1_0":[380,236],"MJ2_0":[728,256],"MJ2_1":[688,320],"MJ2_2":[760,288]},"pts":[[[146,256],[148,252],[148,236],[380,236]],[[378,104],[380,108],[380,236]],[[758,58],[760,60],[772,60],[772,256],[728,256]],[[1008,263],[1004,264],[776,264],[776,272],[728,272],[728,256]],[[704,576],[704,572],[708,572],[708,256],[728,256]],[[380,236],[728,236],[728,256]],[[704,576],[704,572],[704,564],[432,564],[432,584],[430,584]],[[146,307],[148,308],[400,308]],[[681,135],[680,136],[680,304],[688,304],[688,320]],[[736,576],[736,572],[736,320],[688,320]],[[400,308],[672,308],[672,320],[688,320]],[[681,135],[680,136],[672,136],[672,60],[680,60],[682,58]],[[736,576],[736,572],[740,572],[740,564],[756,564],[756,628],[432,628],[432,616],[430,616]],[[422,104],[424,108],[428,108],[428,260]],[[759,135],[760,136],[760,288]],[[1008,307],[1004,308],[760,308],[760,288]],[[428,260],[428,288],[760,288]]]},"3":{"jp":{"MJ1_1":[276,328],"MJ1_3":[384,344],"MJ1_0":[328,312],"MJ2_0":[644,312],"MJ2_1":[580,328],"MJ2_3":[692,344]},"pts":[[[146,90],[148,88],[148,80],[328,80],[328,312]],[[660,106],[660,108],[644,108],[644,312]],[[968,308],[964,308],[964,312],[644,312]],[[644,586],[644,584],[644,312]],[[328,312],[644,312]],[[660,106],[660,108],[660,120],[948,120],[948,80],[960,80],[960,88],[960,90]],[[146,138],[148,140],[148,328],[276,328]],[[291,620],[292,624],[292,632],[276,632],[276,328]],[[608,106],[608,108],[608,328],[580,328]],[[676,586],[676,584],[676,356],[580,356],[580,328]],[[276,328],[580,328]],[[712,106],[712,108],[712,152],[960,152],[960,150]],[[369,620],[368,624],[368,632],[384,632],[384,344]],[[968,352],[964,352],[708,352],[708,344],[692,344]],[[384,344],[692,344]],[[690,620],[692,620],[892,620],[892,600],[920,600],[920,608],[920,612]]]},"4":{"jp":{"MJ1_5":[552,404],"MJ1_3":[576,320],"MJ1_4":[628,352],"MJ2_2":[1112,172],"MJ2_1":[1044,208],"MJ2_0":[1060,128]},"pts":[[[150,140],[152,136],[152,128],[1060,128]],[[820,412],[820,408],[820,144],[1060,144],[1060,128]],[[1064,486],[1064,484],[1064,420],[1144,420],[1144,128],[1060,128]],[[150,186],[152,188],[1044,188],[1044,208]],[[1041,400],[1040,404],[1036,404],[1036,412],[1028,412],[1028,208],[1044,208]],[[1041,400],[1040,404],[1040,476],[1096,476],[1096,484],[1096,486]],[[1119,400],[1120,404],[1120,412],[1132,412],[1132,172],[1112,172]],[[880,412],[880,408],[880,172],[1112,172]],[[150,300],[152,296],[152,288],[576,288],[576,320]],[[603,581],[604,580],[576,580],[576,320]],[[150,346],[152,348],[612,348],[612,352],[628,352]],[[620,576],[620,572],[620,556],[628,556],[628,352]],[[398,558],[400,556],[400,336],[628,336],[628,352]],[[150,392],[152,396],[152,404],[552,404]],[[637,581],[636,580],[636,404],[552,404]],[[442,558],[444,556],[444,420],[552,420],[552,404]]]},"5":{"jp":{"MJ1_0":[660,188],"MJ1_3":[748,224],"MJ1_2":[764,204],"MJ1_1":[684,240]},"pts":[[[150,170],[152,168],[152,160],[660,160],[660,188]],[[992,426],[992,424],[992,188],[660,188]],[[558,428],[560,424],[560,188],[660,188]],[[704,621],[704,620],[660,620],[660,188]],[[150,216],[152,220],[152,240],[684,240]],[[681,470],[680,472],[680,468],[676,468],[676,256],[684,256],[684,240]],[[681,470],[680,472],[668,472],[668,556],[680,556],[680,548],[681,545]],[[681,545],[680,548],[684,548],[684,608],[736,608],[736,620],[736,621]],[[759,470],[760,472],[764,472],[764,204]],[[1108,426],[1108,424],[1108,204],[764,204]],[[759,545],[760,548],[760,556],[772,556],[772,224],[748,224]],[[602,428],[604,424],[604,224],[748,224]],[[150,320],[152,316],[152,308],[404,308],[404,532],[404,536]],[[150,366],[152,368],[436,368],[436,532],[436,536]],[[150,430],[152,432],[456,432],[456,572],[452,572],[450,570]]]},"6":{"jp":{"MJ1_3":[520,308],"MJ1_0":[452,280],"MJ1_2":[468,256],"MJ1_4":[544,356],"MJ2_4":[896,332],"MJ2_3":[864,308],"MJ2_0":[820,260],"MJ2_1":[796,348]},"pts":[[[1140,276],[1140,272],[1140,260],[820,260]],[[824,86],[824,88],[820,88],[820,260]],[[450,88],[452,92],[452,280]],[[140,88],[140,92],[140,280],[452,280]],[[820,260],[820,280],[452,280]],[[1140,324],[1140,328],[1140,348],[796,348]],[[800,600],[796,600],[780,600],[780,348],[796,348]],[[856,86],[856,88],[856,292],[796,292],[796,348]],[[440,600],[436,600],[428,600],[428,296],[468,296],[468,256]],[[510,88],[512,92],[512,256],[468,256]],[[200,88],[200,92],[200,256],[468,256]],[[520,580],[520,576],[520,308]],[[880,580],[880,576],[880,308],[864,308]],[[520,308],[864,308]],[[520,620],[520,624],[520,632],[544,632],[544,356]],[[880,620],[880,624],[880,632],[896,632],[896,332]],[[544,356],[544,332],[896,332]]]},"7":{"jp":{"MJ1_2":[384,324],"MJ1_0":[312,344],"MJ1_3":[364,296],"MJ1_1":[344,364],"MJ2_0":[644,352],"MJ2_2":[616,332],"MJ2_3":[588,316],"MJ2_6":[692,372],"MJ2_5":[712,392],"MJ2_4":[732,412]},"pts":[[[290,70],[292,72],[292,344],[312,344]],[[638,104],[640,108],[644,108],[644,352]],[[958,104],[960,108],[960,352],[644,352]],[[312,344],[600,344],[600,352],[644,352]],[[400,70],[400,72],[400,364],[344,364]],[[290,600],[288,600],[280,600],[280,364],[344,364]],[[370,580],[372,576],[372,376],[384,376],[384,324]],[[620,580],[616,580],[596,580],[596,364],[616,364],[616,332]],[[384,324],[384,288],[616,288],[616,332]],[[370,620],[372,624],[372,632],[272,632],[272,296],[364,296]],[[620,620],[616,620],[588,620],[588,316]],[[364,296],[588,296],[588,316]],[[700,580],[704,580],[732,580],[732,412]],[[1020,580],[1020,576],[1020,412],[732,412]],[[700,620],[704,620],[748,620],[748,392],[712,392]],[[1020,620],[1020,624],[1020,632],[712,632],[712,392]],[[940,600],[936,600],[720,600],[720,428],[692,428],[692,372]],[[682,104],[684,108],[684,340],[692,340],[692,372]],[[1002,104],[1004,108],[1004,372],[692,372]]]},"8":{"jp":{"MJ1_0":[784,300],"MJ1_4":[828,280],"MJ1_1":[688,224],"MJ1_3":[800,264],"MJ1_2":[768,248]},"pts":[[[146,150],[148,148],[148,140],[784,140],[784,300]],[[1046,90],[1044,92],[752,92],[752,300],[784,300]],[[1038,308],[1036,308],[800,308],[800,300],[784,300]],[[770,582],[772,580],[772,316],[784,316],[784,300]],[[146,198],[148,200],[688,200],[688,224]],[[543,375],[544,376],[544,224],[688,224]],[[543,459],[544,460],[688,460],[688,224]],[[543,543],[544,544],[708,544],[708,224],[688,224]],[[543,417],[544,416],[676,416],[676,248],[768,248]],[[1046,130],[1044,132],[768,132],[768,248]],[[543,501],[544,500],[696,500],[696,264],[800,264]],[[1038,352],[1036,352],[844,352],[844,264],[800,264]],[[543,585],[544,584],[716,584],[716,280],[828,280]],[[830,582],[832,580],[832,296],[828,296],[828,280]]]},"9":{"jp":{"MJ1_1":[308,348],"MJ1_2":[348,332],"MJ1_0":[324,308],"MJ2_2":[668,340],"MJ2_1":[720,356],"MJ2_0":[640,308]},"pts":[[[308,104],[308,108],[308,308],[324,308]],[[600,62],[600,64],[600,292],[640,292],[640,308]],[[640,576],[640,572],[640,308]],[[970,314],[968,316],[656,316],[656,308],[640,308]],[[324,308],[640,308]],[[970,314],[968,316],[968,312],[960,312],[960,116],[984,116],[984,114]],[[291,610],[292,612],[284,612],[284,348],[308,348]],[[720,62],[720,64],[720,356]],[[970,346],[968,348],[736,348],[736,356],[720,356]],[[308,348],[652,348],[652,356],[720,356]],[[970,346],[968,348],[968,352],[960,352],[960,360],[1044,360],[1044,116],[1016,116],[1016,114]],[[369,610],[368,612],[368,624],[276,624],[276,332],[348,332]],[[352,104],[352,108],[348,108],[348,332]],[[680,576],[680,572],[684,572],[684,340],[668,340]],[[348,332],[536,332],[536,340],[668,340]],[[1030,330],[1032,332],[1100,332],[1100,588],[1100,592]]]},"10":{"jp":{"MJ1_0":[588,260],"MJ1_2":[644,336],"MJ1_1":[540,320]},"pts":[[[200,280],[200,276],[200,260],[588,260]],[[590,85],[592,88],[588,88],[588,260]],[[908,278],[904,280],[588,280],[588,260]],[[658,480],[660,480],[660,260],[588,260]],[[658,480],[660,480],[672,480],[672,592],[604,592],[604,632],[604,636]],[[200,326],[200,328],[524,328],[524,320],[540,320]],[[581,560],[580,564],[580,572],[540,572],[540,320]],[[581,560],[580,564],[584,564],[584,624],[636,624],[636,632],[636,636]],[[582,480],[580,480],[580,476],[572,476],[572,336],[644,336]],[[650,85],[652,88],[652,248],[644,248],[644,336]],[[908,322],[904,324],[672,324],[672,336],[644,336]],[[659,560],[660,564],[660,584],[568,584],[568,480],[580,480],[582,480]]]},"11":{"jp":{"MJ1_0":[512,184],"MJ1_1":[528,232],"MJ1_2":[632,248],"MJ1_3":[600,272]},"pts":[[[146,180],[148,176],[148,168],[512,168],[512,184]],[[910,170],[912,168],[912,160],[528,160],[528,184],[512,184]],[[308,428],[308,424],[308,184],[512,184]],[[564,606],[564,604],[564,540],[512,540],[512,184]],[[146,226],[148,228],[148,232],[528,232]],[[541,520],[540,524],[536,524],[536,532],[528,532],[528,232]],[[781,470],[780,472],[544,472],[544,232],[528,232]],[[541,520],[540,524],[540,596],[596,596],[596,604],[596,606]],[[619,520],[620,524],[620,532],[632,532],[632,248]],[[910,230],[912,232],[632,232],[632,248]],[[859,470],[860,472],[864,472],[864,272],[600,272]],[[352,428],[352,424],[352,272],[600,272]]]},"12":{"jp":{"MJ1_0":[372,284],"MJ1_2":[428,340],"MJ1_3":[444,300],"MJ2_3":[764,300],"MJ2_0":[700,252],"MJ2_2":[796,320],"MJ2_1":[780,268]},"pts":[[[700,62],[700,64],[700,252]],[[1120,284],[1116,284],[1064,284],[1064,252],[700,252]],[[378,104],[380,108],[380,268],[372,268],[372,284]],[[370,582],[372,580],[372,284]],[[700,252],[700,284],[372,284]],[[820,62],[820,64],[820,268],[780,268]],[[721,610],[720,612],[716,612],[716,268],[780,268]],[[981,300],[980,304],[976,304],[976,312],[836,312],[836,284],[780,284],[780,268]],[[981,300],[980,304],[980,316],[1116,316],[1120,316]],[[799,610],[800,612],[812,612],[812,320],[796,320]],[[430,582],[432,580],[432,356],[428,356],[428,340]],[[796,320],[428,320],[428,340]],[[1059,300],[1060,304],[1060,328],[824,328],[824,300],[764,300]],[[422,104],[424,108],[424,300],[444,300]],[[764,300],[444,300]]]},"13":{"jp":{"MJ1_1":[272,356],"MJ1_2":[380,340],"MJ1_0":[312,316],"MJ2_0":[640,312],"MJ2_1":[668,376],"MJ2_2":[700,340]},"pts":[[[150,90],[152,88],[152,80],[312,80],[312,316]],[[638,104],[640,108],[640,312]],[[644,586],[644,584],[640,584],[640,312]],[[1024,330],[1020,332],[1020,328],[1012,328],[1012,312],[640,312]],[[312,316],[624,316],[624,312],[640,312]],[[1024,330],[1020,332],[1004,332],[1004,532],[1024,532],[1024,548],[1022,550]],[[150,138],[152,140],[152,356],[272,356]],[[291,620],[292,624],[292,632],[272,632],[272,356]],[[1024,278],[1020,280],[716,280],[716,376],[668,376]],[[676,586],[676,584],[676,392],[668,392],[668,376]],[[272,356],[668,356],[668,376]],[[369,620],[368,624],[368,632],[380,632],[380,340]],[[682,104],[684,108],[684,324],[700,324],[700,340]],[[380,340],[700,340]],[[1024,382],[1020,384],[1012,384],[1012,540],[1060,540],[1060,548],[1058,550]],[[690,620],[692,620],[820,620],[820,612],[832,612],[832,620],[830,622]]]}};
+// ===== 正解図：ボックス内は回路ごとに縦・横の線がそろい、接続点が見やすい配置（ホーザン式） =====
+const HZC={};
+function hzApply(p,segs,joints,B){
+  let R=HZC[p.no];if(!R&&!window.HZR_OFF&&typeof HZR!=="undefined"&&HZR[p.no]&&HZR[p.no].pts.length===segs.length)R=HZC[p.no]=HZR[p.no];
+  if(!R){try{R=HZC[p.no]=hzCompute(p,segs,joints,B);}catch(e){console.warn(e);R=HZC[p.no]=null;}}
+  if(!R)return false;
+  joints.forEach(j=>{const q=R.jp[j.id];if(q){j.x=q[0];j.y=q[1];}});
+  segs.forEach((g,i)=>{if(R.jp[g.a]){g.ax=R.jp[g.a][0];g.ay=R.jp[g.a][1];}if(R.jp[g.b]){g.bx=R.jp[g.b][0];g.by=R.jp[g.b][1];}g.pts=R.pts[i].map(q=>[q[0],q[1]]);});
+  return true;}
+function hzCompute(p,segs,joints,B){
+  const G=4,GW=320,GH=180,N=GW*GH;const X=(p.hzx||{});
+  const SH=[];for(const [cid,v] of Object.entries(B.compById))for(const sh of v.shapes)SH.push(Object.assign({cid},sh));
+  const blk=new Uint8Array(N);const blkC=new Int16Array(N);const compIx={};Object.keys(B.compById).forEach((k,i)=>compIx[k]=i+1);const boxAt=new Int8Array(N).fill(-1);
+  for(let j=0;j<GH;j++)for(let i=0;i<GW;i++){const x=i*G,y=j*G,c=j*GW+i;
+    for(const sh of SH){if(sh.t==="c"?Math.hypot(x-sh.x,y-sh.y)<sh.r+4:(x>sh.b[0]-4&&x<sh.b[2]+4&&y>sh.b[1]-4&&y<sh.b[3]+4)){blk[c]=1;blkC[c]=blkC[c]&&blkC[c]!==compIx[sh.cid]?-1:compIx[sh.cid];}}
+    p.boxes.forEach((b,bi)=>{if(b.type==="jb"?Math.hypot(x-b.x,y-b.y)<b.r:(Math.abs(x-b.x)<b.r&&Math.abs(y-b.y)<b.r))boxAt[c]=bi;});}
+  const box=id=>p.boxes.find(b=>b.id===id);
+  // --- 接続点の位置 ---
+  const J={};const farOf=(g,e)=>{const id=g[e];if(id.startsWith("T:")){const t=B.terms[id.slice(2)];return[t.x,t.y,1];}const b=box(id.slice(1).split("_")[0]);return[b.x,b.y,0];};
+  segs.forEach((g,si)=>{[["a","b"],["b","a"]].forEach(([e,o])=>{const id=g[e];if(id.startsWith("T:"))return;(J[id]=J[id]||{id,box:id.slice(1).split("_")[0],w:[]}).w.push(farOf(g,o));});});
+  const byBox={};Object.values(J).forEach(j=>(byBox[j.box]=byBox[j.box]||[]).push(j));
+  let seed=7;const rnd=()=>{seed=(seed*16807)%2147483647;return seed/2147483647;};
+  function place(v){const jp={};const S=v===0?16:[16,20,24][v%3];const jit=v===0?0:28;
+  for(const b of p.boxes){const list=(byBox[b.id]||[]).slice();const lim=b.r-16;
+    list.forEach(j=>{let px=[],py=[];j.w.forEach(([fx,fy,isT])=>{const dx=fx-b.x,dy=fy-b.y;
+      if(!isT){const ob=p.boxes.find(o=>o.x===fx&&o.y===fy);const q=Object.values(jp).length&&ob?Object.entries(jp).find(([k])=>k.startsWith("M"+ob.id+"_")&&k.endsWith("_"+j.id.split("_")[1])):null;
+        if(Math.abs(dx)>=Math.abs(dy)){if(q&&Math.abs(ob.y-b.y)<4)py.push([q[1][1],12]);}else{if(q&&Math.abs(ob.x-b.x)<4)px.push([q[1][0],12]);}return;}
+      if(Math.abs(dy)>=Math.abs(dx)){if(Math.abs(dx)<lim)px.push([fx,2]);}else{if(Math.abs(dy)<lim)py.push([fy,2]);}});
+      const avg=(a,d)=>{if(!a.length)return[d,0.3];let s=0,w=0;a.forEach(([v,k])=>{s+=v*k;w+=k;});return[s/w,Math.max(...a.map(q=>q[1]))];};
+      j.px=avg(px,b.x);j.py=avg(py,b.y);if(jit){j.px[0]+=(rnd()-0.5)*jit*(j.px[1]<1?2:1);j.py[0]+=(rnd()-0.5)*jit*(j.py[1]<1?2:1);}j.pri=Math.max(j.px[1],j.py[1])*10+j.w.length+(v?rnd()*8:0);});
+    list.sort((a,c)=>c.pri-a.pri);const placed=[];
+    for(const j of list){const ov=(X.jp||{})[j.id];if(ov){const q=[b.x+ov[0],b.y+ov[1]];jp[j.id]=q;placed.push(q);continue;}
+      let best=null,bc=1e18;
+      for(let yy=-lim;yy<=lim;yy+=G)for(let xx=-lim;xx<=lim;xx+=G){const x=Math.round((b.x+xx)/G)*G,y=Math.round((b.y+yy)/G)*G;
+        if(b.type==="jb"&&Math.hypot(x-b.x,y-b.y)>lim)continue;
+        if(placed.some(q=>Math.abs(q[0]-x)<S||Math.abs(q[1]-y)<S))continue;
+        const c=j.px[1]*Math.abs(x-j.px[0])+j.py[1]*Math.abs(y-j.py[0])+0.05*Math.hypot(x-b.x,y-b.y);if(c<bc){bc=c;best=[x,y];}}
+      if(!best)return null;jp[j.id]=best;placed.push(best);}}
+  return jp;}
+  // --- 経路探索 ---
+  const cabId={};let cabN=1;const cid=g=>{const k=g.cab||("j"+g.jmp);return cabId[k]=cabId[k]||cabN++;};
+  const cellOf=(x,y)=>[Math.max(0,Math.min(GW-1,Math.round(x/G))),Math.max(0,Math.min(GH-1,Math.round(y/G)))];
+  const termCells=Object.values(B.terms).map(t=>cellOf(t.x,t.y));let jCells={},jp=null;
+  const DX=[1,0,-1,0],DY=[0,1,0,-1];
+  const cat=g=>g.jmp?3:(!g.a.startsWith("T:")&&!g.b.startsWith("T:"))?0:g.a==="T:P.N"||g.a==="T:P.L"||g.a.startsWith("T:Q.")?1:2;
+  const len=g=>Math.abs(g.ax-g.bx)+Math.abs(g.ay-g.by);
+  const orders=[];const base=segs.map((g,i)=>i);
+  orders.push(base.slice().sort((a,c)=>cat(segs[a])-cat(segs[c])||len(segs[c])-len(segs[a])));
+  const cat2=g=>({0:0,3:1,1:2,2:3})[cat(g)];orders.push(base.slice().sort((a,c)=>cat2(segs[a])-cat2(segs[c])||len(segs[c])-len(segs[a])));
+  orders.push(base.slice().sort((a,c)=>cat2(segs[a])-cat2(segs[c])||len(segs[a])-len(segs[c])));
+  for(let t=0;t<(X.tries||10);t++){const r=base.map(i=>[cat(segs[i])===0?-1:rnd(),i]);r.sort((a,c)=>a[0]-c[0]);orders.push(r.map(q=>q[1]));}
+  const dist=new Float32Array(N*4),stamp=new Int32Array(N*4),prev=new Int32Array(N*4);let gen=0;
+  let best=null;const NV=X.nv||(window.__HZFULL?16:1);
+  const evalJ=(q,nO)=>{jp=q;jCells={};for(const k in jp)jCells[k]=cellOf(jp[k][0],jp[k][1]);let bb=null;
+    for(let oi=0;oi<nO;oi++){const R=attempt(orders[oi]);R.jp=q;R.oi=oi;if(!bb||R.score<bb.score)bb=R;}return bb;};
+  for(let v=0;v<NV;v++){const q=place(v);if(!q)continue;const R=evalJ(q,window.__HZFULL?4:3);if(!best||R.score<best.score)best=R;}
+  if(window.__HZFULL){const ids=Object.keys(best.jp);const K=window.__HZK||120;
+    for(let it=0;it<K;it++){const id=ids[(rnd()*ids.length)|0];const b=box(id.slice(1).split("_")[0]);const q=Object.assign({},best.jp);const o=q[id];
+      const ax=rnd()<0.5;const dd=(((rnd()*8)|0)-4)*G*2||G*2;const np=ax?[o[0]+dd,o[1]]:[o[0],o[1]+dd];const lim=b.r-14;
+      if(b.type==="jb"?Math.hypot(np[0]-b.x,np[1]-b.y)>lim:(Math.abs(np[0]-b.x)>lim||Math.abs(np[1]-b.y)>lim))continue;
+      if(ids.some(k=>k!==id&&k.split("_")[0]===id.split("_")[0]&&(Math.abs(q[k][0]-np[0])<16||Math.abs(q[k][1]-np[1])<16)))continue;
+      q[id]=np;const R=evalJ(q,4);if(R.score<best.score)best=R;}}
+  return{jp:best.jp,pts:best.pts,fails:best.fails,score:best.score};
+  function attempt(order){let score=0;
+  const occH=new Uint8Array(N),occV=new Uint8Array(N),occT=new Uint8Array(N);const cabH=new Int16Array(N),cabV=new Int16Array(N);
+  const sides={};const pts=new Array(segs.length);
+  const fails=[];
+  for(const si of order){const g=segs[si];const cab=cid(g);
+    const A=g.a.startsWith("T:")?[g.ax,g.ay]:jp[g.a],Bp=g.b.startsWith("T:")?[g.bx,g.by]:jp[g.b];const outPt=(id,q)=>{if(!id.startsWith("T:"))return q;const t=B.terms[id.slice(2)];const bb=B.compById[t.comp].bb;const cx=(bb[0]+bb[2])/2,cy=(bb[1]+bb[3])/2;const dx=t.x-cx,dy=t.y-cy;
+      const ex=Math.min(t.x-bb[0],bb[2]-t.x),ey=Math.min(t.y-bb[1],bb[3]-t.y);return ex<ey?[q[0]+(dx<0?-2.5:2.5),q[1]]:[q[0],q[1]+(dy<0?-2.5:2.5)];};
+    const A2=outPt(g.a,A),B2=outPt(g.b,Bp);const [si0,sj0]=cellOf(A2[0],A2[1]),[gi,gj]=cellOf(B2[0],B2[1]);
+    const aJ=!g.a.startsWith("T:")?g.a:null,bJ=!g.b.startsWith("T:")?g.b:null;
+    const near=(i,j,c,r)=>Math.abs(i-c[0])<=r&&Math.abs(j-c[1])<=r;
+    const own=[[si0,sj0],[gi,gj]];const cA=g.a.startsWith("T:")?compIx[B.terms[g.a.slice(2)].comp]:0,cB=g.b.startsWith("T:")?compIx[B.terms[g.b.slice(2)].comp]:0;
+    const ctr=id=>{const t=B.terms[id.slice(2)];const bb=B.compById[t.comp].bb;return[t.x,t.y,(bb[0]+bb[2])/2,(bb[1]+bb[3])/2];};const tA=cA?ctr(g.a):null,tB=cB?ctr(g.b):null;
+    const outw=(i,j,t)=>(i*G-t[0])*(t[0]-t[2])+(j*G-t[1])*(t[1]-t[3])>0;
+    const okBlk=(i,j,n)=>(cA&&blkC[n]===cA&&(i===si0||j===sj0)&&near(i,j,own[0],14))||(cB&&blkC[n]===cB&&(i===gi||j===gj)&&near(i,j,own[1],14));
+    let res=null;
+    for(const relax of [0,1,2]){res=astar(relax);if(res){score+=relax*300;break;}}
+    if(!res){score+=5000;fails.push(g.a+">"+g.b);res=[[si0,sj0,0],[gi,sj0,0],[gi,gj,0]];}
+    function astar(relax){
+      gen++;const rs=()=>0;const D=s=>stamp[s]===gen?dist[s]:1e9;const setD=(s,v,pr)=>{stamp[s]=gen;dist[s]=v;prev[s]=pr;};
+      const heap=[];const push=(f,s)=>{heap.push([f,s]);let k=heap.length-1;while(k>0){const q=(k-1)>>1;if(heap[q][0]<=heap[k][0])break;[heap[q],heap[k]]=[heap[k],heap[q]];k=q;}};
+      const pop=()=>{const top=heap[0];const last=heap.pop();if(heap.length){heap[0]=last;let k=0;for(;;){const l=2*k+1,r=l+1;let m=k;if(l<heap.length&&heap[l][0]<heap[m][0])m=l;if(r<heap.length&&heap[r][0]<heap[m][0])m=r;if(m===k)break;[heap[m],heap[k]]=[heap[k],heap[m]];k=m;}}return top;};
+      const h=(i,j)=>Math.abs(i-gi)+Math.abs(j-gj);
+      const s0=sj0*GW+si0;
+      for(let d=0;d<4;d++){if(aJ&&(sides[aJ]||0)&(1<<d))continue;setD(s0*4+d,0,-1);push(h(si0,sj0),s0*4+d);}
+      while(heap.length){const [f,s]=pop();const c=s>>2,d=s&3;const ci=c%GW,cj=(c/GW)|0;const cd=D(s);if(f-h(ci,cj)>cd+1e-6)continue;
+        if(ci===gi&&cj===gj){if(bJ&&(sides[bJ]||0)&(1<<((d+2)&3)))continue;
+          const path=[];let t=s;while(t>=0){path.push([(t>>2)%GW,((t>>2)/GW)|0,t&3]);t=prev[t];}return path.reverse();}
+        for(const nd of [d,(d+1)&3,(d+3)&3]){const ni=ci+DX[nd],nj=cj+DY[nd];if(ni<0||nj<0||ni>=GW||nj>=GH)continue;const n=nj*GW+ni;
+          const turn=nd!==d;const atStart=c===s0;
+          if(turn&&!atStart&&(occH[c]||occV[c]))continue;
+          const nearA=near(ni,nj,own[0],0),nearB=near(ni,nj,own[1],0);
+          if(blk[n]&&!nearA&&!nearB&&!okBlk(ni,nj,n)){rs('blk');continue;}
+          // 接続点のまわり：自分の接続点へはまっすぐ入る、ほかの接続点には近づかない
+          let bad=false;for(const k in jCells){const q=jCells[k];if(k===aJ||k===bJ){if(near(ni,nj,q,3)&&!(ni===q[0]||nj===q[1]))bad=true;continue;}if(near(ni,nj,q,3)){bad=true;break;}}
+          if(bad){rs('jt');continue;}
+          if(!(ni===gi&&nj===gj)){
+            if(termCells.some(q=>near(ni,nj,q,2)&&!(q[0]===own[0][0]&&q[1]===own[0][1])&&!(q[0]===own[1][0]&&q[1]===own[1][1])&&!near(ni,nj,own[0],1)&&!near(ni,nj,own[1],1))){rs('tc');continue;}
+            const H=nd===0||nd===2;
+            if(H?occH[n]:occV[n])continue;if(occT[n])continue;
+            if(relax<2&&!(cA&&near(ni,nj,own[0],2))&&!(cB&&near(ni,nj,own[1],2))){if(H){if((nj>0&&occH[n-GW])||(nj<GH-1&&occH[n+GW]))continue;}else{if((ni>0&&occV[n-1])||(ni<GW-1&&occV[n+1]))continue;}}}
+          let cost=1+(turn?(relax?12:30):0);if(blk[n]&&!((tA&&outw(ni,nj,tA)&&near(ni,nj,own[0],14))||(tB&&outw(ni,nj,tB)&&near(ni,nj,own[1],14))))cost+=40;
+          if(nd!==d||true){const H=nd===0||nd===2;if(H?occV[n]:occH[n])cost+=10;
+            if(H){for(const o of [-2,2]){const m=n+o*GW;if(m>=0&&m<N&&occH[m])cost+=cabH[m]===cab?-0.6:2;}}else{for(const o of [-2,2]){const m=n+o;if(m>=0&&m<N&&occV[m])cost+=cabV[m]===cab?-0.6:2;}}}
+          if(boxAt[n]>=0){const bb=p.boxes[boxAt[n]];const mine=(aJ&&aJ.startsWith("M"+bb.id+"_"))||(bJ&&bJ.startsWith("M"+bb.id+"_"));if(!mine)cost+=4;}
+          const ns=n*4+nd;const ndist=cd+cost;if(ndist<D(ns)){setD(ns,ndist,s);push(ndist+h(ni,nj),ns);}}}
+      return null;}
+    // 占有を記録
+    for(let k=0;k<res.length;k++){const [i,j]=res[k];const c=j*GW+i;if(k>0){const Hh=res[k][2]===0||res[k][2]===2;if(Hh?occV[c]:occH[c])score+=6;}const dIn=k>0?res[k][2]:res[Math.min(1,res.length-1)][2];
+      if(k>0){const H=dIn===0||dIn===2;if(H){occH[c]=1;cabH[c]=cab;}else{occV[c]=1;cabV[c]=cab;}const pc=(res[k-1][1])*GW+res[k-1][0];if(H){occH[pc]=1;cabH[pc]=cab;}else{occV[pc]=1;cabV[pc]=cab;}}
+      if(k===0||k===res.length-1||(k>0&&res[k][2]!==res[k-1][2]&&k<res.length-1&&false))occT[c]=1;}
+    for(let k=1;k<res.length-1;k++){if(res[k+1][2]!==res[k][2])occT[res[k][1]*GW+res[k][0]]=1;}
+    if(aJ&&res.length>1)sides[aJ]=(sides[aJ]||0)|(1<<res[1][2]);
+    if(bJ&&res.length>1)sides[bJ]=(sides[bJ]||0)|(1<<((res[res.length-1][2]+2)&3));
+    // 折れ点だけの座標列
+    const P2=[A];res.forEach((q,k)=>{const x=q[0]*G,y=q[1]*G;if(k===0||k===res.length-1||res[k+1][2]!==q[2])P2.push([x,y]);});P2.push(Bp);
+    const out=[];P2.forEach(q=>{const l=out[out.length-1];if(!l||Math.hypot(l[0]-q[0],l[1]-q[1])>0.5)out.push(q);});pts[si]=out;score+=Math.max(0,out.length-2)*3;for(let k=1;k<out.length;k++)score+=(Math.abs(out[k][0]-out[k-1][0])+Math.abs(out[k][1]-out[k-1][1]))/20;}
+    return{pts,fails,score};}
 }
 // 直交経路：同じケーブルの線は1本の経路に沿って並走させ、端子とボックス内の接続点でだけ分かれる
 function routeAll(segs,B,ctx){
@@ -805,6 +1061,9 @@ function check(p,st){
     if(roles.length!==1)continue;const need=ROLECOL[roles[0]];if(need&&w.c!==need){const key=roles[0];colorErr[key]=colorErr[key]||{need,n:0};colorErr[key].n++;}}
   const rn={N:"電源の接地側",L:"電源の非接地側",E:"接地線",R:"R相",S:"S相",T:"T相"};
   for(const k in colorErr) msgs.push({lv:"ng",t:"色の誤り："+rn[k]+"につながる線は"+COLNAME[colorErr[k].need]+"にします（違う色が"+colorErr[k].n+"本）"});
+  // 3路スイッチの 0 端子は黒（ホーザン解説：両方の0端子には必ず黒線）
+  let w30=0;for(const w of st.wires){if([w.a,w.b].some(id=>{if(!id||!id.startsWith("T:"))return false;const t=B.terms[id.slice(2)];return t&&t.k==="0"&&B.compById[t.comp].c.t==="W3";})&&w.c!=="k")w30++;}
+  if(w30){msgs.push({lv:"ng",t:"色の誤り：3路スイッチの 0 端子につなぐ線は黒にします（違う色が"+w30+"本）"});colorErr.W30={n:w30};}
   if(dangling) msgs.push({lv:"warn",t:"端子・接続点につながっていない線の端が "+dangling+" 本あります"});
   // 接続点の情報
   const jinfo=Object.values(st.joints).map(j=>deg[j.id]||0);const single=jinfo.filter(d=>d===1).length;
@@ -817,9 +1076,11 @@ function check(p,st){
 const svg=document.getElementById("svg"),gBase=document.getElementById("gBase"),gW=document.getElementById("gWires"),gJ=document.getElementById("gJoints"),gL=document.getElementById("gLive"),gA=document.getElementById("gAns");
 let pi=0,st=null,color="k",erase=false,undo=[],showAns=false;
 const VB0={x:0,y:0,w:1280,h:720};let vb={...VB0};
-const KEY="fukusen_r8_v1_";
-function load(i){try{const s=localStorage.getItem(KEY+P[i].no);if(s)return JSON.parse(s);}catch(e){}return{wires:[],joints:{},seq:1};}
-function save(){try{localStorage.setItem(KEY+P[pi].no,JSON.stringify(st));localStorage.setItem(KEY+"last",String(pi));}catch(e){}}
+const KEY="fukusen_r8_v1_";let mode="practice",exam=null;
+function saveExam(){try{if(exam)localStorage.setItem(KEY+"exam",JSON.stringify(exam));else localStorage.removeItem(KEY+"exam");}catch(e){}}
+function loadExam(){try{const v=localStorage.getItem(KEY+"exam");if(v)return JSON.parse(v);}catch(e){}return null;}
+function load(i){if(mode==="exam"&&exam&&exam.i===i)return exam.st;try{const s=localStorage.getItem(KEY+P[i].no);if(s)return JSON.parse(s);}catch(e){}return{wires:[],joints:{},seq:1};}
+function save(){if(mode==="exam"&&exam){exam.st=st;saveExam();return;}try{localStorage.setItem(KEY+P[pi].no,JSON.stringify(st));localStorage.setItem(KEY+"last",String(pi));}catch(e){}}
 function snap(){undo.push(JSON.stringify(st));if(undo.length>80)undo.shift();}
 
 function setProblem(i){pi=i;st=load(i);undo=[];const p=P[i];const B=build(p);
@@ -861,7 +1122,8 @@ function liveDraw(){if(!cur){gL.innerHTML="";return;}let h=wireSVG(pathD(cur.pts
   if(n&&n.id)h+=`<circle cx="${n.x}" cy="${n.y}" r="16" fill="rgba(31,95,191,.18)" stroke="#1f5fbf" stroke-width="3"/>`;
   else if(n&&n.newJoint)h+=`<circle cx="${n.x}" cy="${n.y}" r="10" fill="none" stroke="#1f5fbf" stroke-width="3" stroke-dasharray="4 3"/>`;
   if(cur.s&&cur.s.id)h+=`<circle cx="${cur.s.x}" cy="${cur.s.y}" r="14" fill="none" stroke="#1f5fbf" stroke-width="3"/>`;gL.innerHTML=h;}
-svg.addEventListener("pointerdown",e=>{e.preventDefault();svg.setPointerCapture(e.pointerId);ptrs.set(e.pointerId,{x:e.clientX,y:e.clientY});
+const locked=()=>mode==="exam"&&exam&&exam.phase!=="draw";
+svg.addEventListener("pointerdown",e=>{e.preventDefault();if(locked()&&!(ptrs.size>=1)){ptrs.set(e.pointerId,{x:e.clientX,y:e.clientY});svg.setPointerCapture(e.pointerId);if(ptrs.size===1){cur=null;toast("解答済みのため線は変更できません");}return;}svg.setPointerCapture(e.pointerId);ptrs.set(e.pointerId,{x:e.clientX,y:e.clientY});
   if(ptrs.size===2){cur=null;liveDraw();const [a,b]=[...ptrs.values()];pinch={d:Math.hypot(a.x-b.x,a.y-b.y),mx:(a.x+b.x)/2,my:(a.y+b.y)/2,vb:{...vb}};return;}
   if(ptrs.size>2)return;
   if(erase){eraseAt(e);cur={erase:true};return;}
@@ -901,27 +1163,61 @@ const sel=document.getElementById("sel");P.forEach((p,i)=>{const o=document.crea
 document.querySelectorAll("[data-c]").forEach(b=>b.addEventListener("click",()=>{color=b.dataset.c;erase=false;updTools();}));
 document.getElementById("bErase").addEventListener("click",()=>{erase=!erase;updTools();});
 function updTools(){document.querySelectorAll("[data-c]").forEach(b=>b.classList.toggle("on",!erase&&b.dataset.c===color));document.getElementById("bErase").classList.toggle("on",erase);}
-document.getElementById("bUndo").addEventListener("click",()=>{if(!undo.length){toast("これ以上戻せません");return;}st=JSON.parse(undo.pop());render();});
+document.getElementById("bUndo").addEventListener("click",()=>{if(locked()){toast("解答済みです");return;}if(!undo.length){toast("これ以上戻せません");return;}st=JSON.parse(undo.pop());render();});
 const modal=document.getElementById("modal");
-document.getElementById("bClear").addEventListener("click",()=>modal.classList.add("open"));
-document.getElementById("mNo").addEventListener("click",()=>modal.classList.remove("open"));
-document.getElementById("mYes").addEventListener("click",()=>{snap();st={wires:[],joints:{},seq:st.seq};render();modal.classList.remove("open");});
+let mCb=null;function ask(text,yes,cb,danger){document.getElementById("mText").innerHTML=text;const y=document.getElementById("mYes");y.textContent=yes;y.className=danger?"danger":"";y.style.cssText=danger?"":"background:#1f5fbf;color:#fff;border-color:#1f5fbf;-webkit-text-fill-color:#fff";mCb=cb;modal.classList.add("open");}
+document.getElementById("bClear").addEventListener("click",()=>locked()?toast("解答済みです"):ask("この問題の線をすべて消しますか？","消す",()=>{snap();st={wires:[],joints:{},seq:st.seq};render();},true));
+document.getElementById("mNo").addEventListener("click",()=>{modal.classList.remove("open");mCb=null;});
+document.getElementById("mYes").addEventListener("click",()=>{modal.classList.remove("open");const f=mCb;mCb=null;if(f)f();});
 document.getElementById("bAns").addEventListener("click",e=>{showAns=!showAns;gA.style.display=showAns?"":"none";e.currentTarget.classList.toggle("on",showAns);if(showAns)toast("正解例を表示中（2心＝黒白・3心＝黒白赤で配色）");});
 document.getElementById("bFit").addEventListener("click",fit);
 const sheet=document.getElementById("sheet");
 function openSheet(t,h){document.getElementById("shTitle").textContent=t;document.getElementById("shBody").innerHTML=h;sheet.classList.add("open");}
 function closeSheet(){sheet.classList.remove("open");}
 document.getElementById("shClose").addEventListener("click",closeSheet);
-document.getElementById("bCheck").addEventListener("click",()=>{const p=P[pi];if(!st.wires.length){toast("まず線を描いてください");return;}const r=check(p,st);
+document.getElementById("bCheck").addEventListener("click",()=>{if(mode==="exam"){if(exam.phase==="conn"){showConn();return;}if(exam.phase==="result"){showResult();return;}submitExam();return;}const p=P[pi];if(!st.wires.length){toast("まず線を描いてください");return;}const r=check(p,st);
   let h=`<div class="verdict ${r.pass?"ok":"ng"}">${r.pass?"◎ 正解！ 結線・色ともOK":"✖ まだ違うところがあります"}</div>`;
   if(r.pass)h+=`<div class="msg ok"><span class="ic">✓</span><span>すべての端子が正しい相手とつながっています（接続点 ${r.joints} か所）</span></div>`;
   for(const m of r.msgs)h+=`<div class="msg ${m.lv}"><span class="ic">${m.lv==="ng"?"✖":"!"}</span><span>${esc(m.t)}</span></div>`;
   h+=`<div class="note">※ 器具の2端子（どちらに白を付けるか）や3路の1・3の入れ替えなど、電気的に同じになる結線は正解として扱います。</div>`;
   openSheet("No."+p.no+" 判定",h);if(r.pass){try{localStorage.setItem(KEY+"pass_"+p.no,"1");}catch(e){}}});
-document.getElementById("bInfo").addEventListener("click",()=>{const p=P[pi];
-  openSheet("No."+p.no+" "+p.title,`<div class="cond"><ul>${p.desc.map(s=>`<li>${esc(s)}</li>`).join("")}</ul>
+// 施工条件（ホーザン「第二種電工試験の虎」の各候補問題の解説をもとにした想定）
+const SEKOU={
+ 1:{w:["スイッチ イ・ロ・ハ（位置表示灯内蔵スイッチを含む）へは電線が4本になるため、VVF1.6-2C を2本使用する。"],c:[]},
+ 2:{w:[],c:["確認表示灯（パイロットランプ）は常時点灯とし、電源に直接つなぐ。"]},
+ 3:{w:[],c:["タイムスイッチは端子台で代用し、S1 に黒（電源の非接地側）、S2 に白2本（電源の接地側・負荷）、L1 に黒（負荷）を結線する。"]},
+ 4:{w:["三相200V回路は、R相に赤、S相に白、T相に黒を使用し、電動機にも電源と同じ色の線で接続する。"],c:["単相100V回路は、配線用遮断器の N 端子を接地側、L 端子を非接地側とする。","電源表示灯（ランプレセプタクル）はスイッチを用いず、電源の線に直接接続する。"]},
+ 5:{w:["単相200V回路の電源には黒と赤を使用し（極性なし）、接地極付コンセントの接地極には緑を使用する。"],c:["単相100V回路は、配線用遮断器の N 端子を接地側、L 端子を非接地側とする。"]},
+ 6:{w:["3路スイッチの 0 端子には黒を結線し、3路スイッチの 1・3 同士は黒以外の色でつなぐ。"],c:[]},
+ 7:{w:["3路スイッチの 0 端子には黒を結線する。4路スイッチにつなぐ電線は色の指定なし（ケーブルの残りの色）。"],c:["4路スイッチの 2・4 と一方の3路スイッチの 1・3、4路スイッチの 1・3 ともう一方の3路スイッチの 1・3 をつなぐ。"]},
+ 8:{w:["リモコンリレーには非接地側から黒を結線する。"],c:["リモコンリレーは端子台で代用し、イ・ロ・ハそれぞれへ VVF1.6-2C を使用する（計3本）。"]},
+ 9:{w:[],c:["接地極付接地端子付コンセント（EET）の接地端子に接地線（緑）を直接結線する。","EET から施工省略部のコンセントへ渡り線をつなぐ。"]},
+ 10:{w:[],c:["確認表示灯（パイロットランプ）は同時点滅とし、電源の接地側と、スイッチから器具への電線に接続する。"]},
+ 11:{w:["金属管（E19）に通す電線は IV1.6 を使用する。"],c:[]},
+ 12:{w:["合成樹脂製可とう電線管（PF16）に通す電線は IV1.6 を使用する。"],c:[]},
+ 13:{w:[],c:["自動点滅器は端子台で代用し、1 に黒（電源の非接地側）、2 に白2本（電源の接地側・器具）、3 に黒（器具）を結線する。"]}};
+function connText(p){const L=jointInfo(p);return p.boxes.map(b=>{const js=L.filter(j=>j.box===b.id);if(!js.length)return"";const by={S:[],C:[]};js.forEach(j=>by[j.method].push(j.name.replace(/（.*?）/g,m=>m)));
+  const mt=m=>m==="S"?"リングスリーブ（圧着接続）":"差込形コネクタ";let t;
+  if(!by.S.length||!by.C.length)t=mt(by.S.length?"S":"C")+"で接続する。";
+  else{const few=by.C.length<=by.S.length?"C":"S",oth=few==="C"?"S":"C";t=[...new Set(by[few])].join("・")+"は"+mt(few)+"、それ以外は"+mt(oth)+"で接続する。";}
+  return `<li><b>${boxName(p,b.id)}</b>：${esc(t)}</li>`;}).join("");}
+function sekouHTML(p){const X=SEKOU[p.no]||{w:[],c:[]};const hasE=p.nets.some(n=>n.role==="E");
+  return `<ol class="sk">
+  <li>配線および器具の配置は、単線図（画面の図）に従って行うこと。</li>
+  <li>電線の太さ：${esc(EXTRA[p.no].g20t)} は <b>2.0mm</b>、それ以外は <b>1.6mm</b> とする。</li>
+  <li>電線の色別指定<ul>
+    <li>電源からの接地側電線には、すべて<b>白</b>を使用し、コンセントや負荷（電灯など）につなぐ。</li>
+    <li>電源から点滅器・コンセントまでの非接地側電線には、すべて<b>黒</b>を使用する。</li>
+    <li>点滅器から負荷への電線（返り線）は色の指定なし（ケーブルの残りの色を使う）。</li>
+    ${hasE?"<li>接地線には<b>緑</b>を使用する。</li>":""}${X.w.map(t=>`<li>${esc(t)}</li>`).join("")}</ul></li>
+  <li>ジョイントボックス内の電線の接続方法<ul>${connText(p)}</ul></li>
+  ${X.c.map(t=>`<li>${esc(t)}</li>`).join("")}
+  </ol><p class="src">ホーザン「第二種電工試験の虎」候補問題No.${p.no}の解説・材料をもとにした想定の施工条件です（<a href="https://www.hozan.co.jp/corp/denko2/pg/1no${p.no}/" target="_blank" rel="noopener">解説ページ</a>）。本番では試験問題の施工条件に従ってください。</p>`;}
+function openInfo(){const p=P[pi];const ex=mode==="exam";
+  openSheet("No."+p.no+" 施工条件",`<div class="cond">${sekouHTML(p)}<h3>単線図の内容</h3><ul>${p.desc.map(s=>`<li>${esc(s)}</li>`).join("")}</ul>
   <h3>電線の色（本番）</h3><ul><li>2心ケーブル：黒・白、3心ケーブル：黒・白・赤</li><li>黒＝電源の非接地側、白＝接地側、赤＝返り線・渡り線など（残りの色）</li><li>判定では「接地側は白」「非接地側は黒」「接地線は緑」を確認します。返り線・渡り線の色はケーブルの残りの色になるため自由です。</li></ul><h3>使い方</h3><ul><li>1本指でなぞると線が引けます。端子（○）やボックス内の接続点（●）に近づけると吸着します。</li><li>ジョイントボックス（点線）の中で指を離すと接続点ができ、同じ点に別の線をつなげると「接続」になります。</li><li>2本指で拡大・移動、「全体」で元の表示に戻ります。</li><li>赤い○は、どこにもつながっていない線の端です。</li></ul>
-  <div class="note">※ 器具の配置は公表された候補問題の単線図をもとに再現しています。実際の試験では施工条件（電線の色・接続方法・寸法）を必ず確認してください。</div></div>`);});
+  <div class="note">※ 器具の配置は公表された候補問題の単線図をもとに再現しています。実際の試験では施工条件（電線の色・接続方法・寸法）を必ず確認してください。</div></div>`);}
+document.getElementById("bInfo").addEventListener("click",openInfo);
 let tt;function toast(s){const t=document.getElementById("toast");t.textContent=s;t.classList.add("show");clearTimeout(tt);tt=setTimeout(()=>t.classList.remove("show"),1600);}
 
 window.__dump=()=>P.map(p=>{const {segs}=modelSegs(p);const c={};segs.forEach(g=>{const k=g.cab?("C "+g.cab):("J "+g.jmp);(c[k]=c[k]||[]).push((p.nets[g.net].role||"·")+":"+g.c);});return "No."+p.no+"\n"+Object.entries(c).map(([k,v])=>"  "+k+"  "+v.join(" ")).join("\n");}).join("\n");
@@ -929,7 +1225,7 @@ window.__inside=i=>{const p=P[i];const B=build(p);const {segs}=modelSegs(p);cons
   segs.forEach(sg=>{const pts=sg.pts;for(let k=0;k+1<pts.length;k++){const a=pts[k],b=pts[k+1];const L=Math.hypot(b[0]-a[0],b[1]-a[1]);const n=Math.ceil(L/3);
     for(let j=1;j<n;j++){const x=a[0]+(b[0]-a[0])*j/n,y=a[1]+(b[1]-a[1])*j/n;
       for(const id in B.compById){const bb=B.compById[id].bb;if(x>bb[0]+2&&x<bb[2]-2&&y>bb[1]+2&&y<bb[3]-2){bad.push(id+"@"+sg.a+"-"+sg.b);j=n;break;}}}}});return [...new Set(bad)];};
-window.__ms=modelSegs;
+window.__ms=modelSegs;window.__ji=jointInfo;window.__EX=EXTRA;
 window.__overlap=i=>{const {segs}=modelSegs(P[i]);const pcs=[];segs.forEach((sg,si)=>{const pts=sg.pts;for(let k=0;k+1<pts.length;k++){const a=pts[k],b=pts[k+1];if(Math.abs(a[1]-b[1])<0.01)pcs.push({si,o:"h",c:a[1],a:Math.min(a[0],b[0]),b:Math.max(a[0],b[0])});else if(Math.abs(a[0]-b[0])<0.01)pcs.push({si,o:"v",c:a[0],a:Math.min(a[1],b[1]),b:Math.max(a[1],b[1])});}});
   let tot=0;for(let x=0;x<pcs.length;x++)for(let y=x+1;y<pcs.length;y++){const p=pcs[x],q=pcs[y];if(p.si===q.si||p.o!==q.o||Math.abs(p.c-q.c)>6)continue;const ov=Math.min(p.b,q.b)-Math.max(p.a,q.a);if(ov>4)tot+=ov-4;}return Math.round(tot);};
 // 3つの条件の自動検査：重なり・器具の貫通・ほかの接続点/端子の通過
@@ -984,6 +1280,87 @@ const gEnd=()=>{if(!gs)return;gs=null;miniEl.classList.remove("resizing");try{lo
 grip.addEventListener("pointerup",gEnd);grip.addEventListener("pointercancel",gEnd);
 const _place=placeMini;placeMini=function(){applyMiniW();_place();placeGrip();};
 ["mFold","mBig"].forEach(id=>document.getElementById(id).addEventListener("click",()=>setTimeout(placeMini,30)));
+/* ============ 試験モード ============ */
+const ovEl=document.getElementById("ov"),ovBody=document.getElementById("ovBody");
+const CIRC="①②③④⑤⑥⑦⑧⑨⑩⑪⑫⑬⑭⑮⑯⑰⑱⑲⑳";
+const fmtT=ms=>{const t=Math.max(0,Math.floor(ms/1000));return String(Math.floor(t/60)).padStart(2,"0")+":"+String(t%60).padStart(2,"0");};
+function newExam(){let i;const last=exam?exam.i:-1;do{i=Math.floor(Math.random()*P.length);}while(P.length>1&&i===last);
+  exam={i,start:Date.now(),phase:"draw",st:{wires:[],joints:{},seq:1},ans:{}};saveExam();}
+function setExamUI(on){document.body.classList.toggle("exam",on);document.getElementById("bCheck").textContent=on?"解答する":"判定";
+  if(on){document.getElementById("exNo").textContent=P[exam.i].no;}}
+function enterExam(){exam=loadExam()||exam;if(!exam)newExam();mode="exam";setExamUI(true);titleEl.classList.add("hide");
+  setProblem(exam.i);if(exam.phase==="conn")showConn();else if(exam.phase==="result")showResult();else ovEl.classList.add("hide");tick();}
+function leaveExam(){mode="practice";setExamUI(false);ovEl.classList.add("hide");st=null;}
+function tick(){if(mode!=="exam"||!exam)return;const el=document.getElementById("timer");const t=(exam.phase==="draw"?Date.now():exam.end||Date.now())-exam.start;el.textContent=fmtT(t);document.getElementById("examTag").classList.toggle("over",t>40*60000);}
+setInterval(tick,1000);
+function submitExam(){if(!st.wires.length){toast("まず線を描いてください");return;}
+  ask("<b>解答を確定しますか？</b><br><span style='font-size:13px;color:#5b6270'>確定すると複線図は変更できません。続けて接続方法を答えます。</span>","解答する",()=>{
+    exam.end=Date.now();exam.wiring=check(P[exam.i],st);exam.phase="conn";exam.ans={};saveExam();showConn();});}
+// 図：器具＋（線）＋番号付きの接続点
+window.__fig=p=>figSVG(p,"model",jointInfo(p));window.__hzget=n=>HZC[n];window.__hzf=()=>P.map(p=>{modelSegs(p);return HZC[p.no]?[HZC[p.no].score,HZC[p.no].fails]:"ERR";});
+function figSVG(p,kind,joints,zoom){const B=build(p);let vb="0 0 1280 720";
+  if(zoom){let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;p.boxes.forEach(b=>{x0=Math.min(x0,b.x-b.r);y0=Math.min(y0,b.y-b.r);x1=Math.max(x1,b.x+b.r);y1=Math.max(y1,b.y+b.r);});
+    x0-=110;x1+=110;y0-=90;y1+=90;let w=Math.max(560,x1-x0),h2=Math.max(w*9/16,y1-y0);w=Math.max(w,h2*16/9);const cx=(x0+x1)/2,cy=(y0+y1)/2;vb=`${(cx-w/2).toFixed(0)} ${(cy-h2/2).toFixed(0)} ${w.toFixed(0)} ${h2.toFixed(0)}`;}
+  let h=`<svg viewBox="${vb}" xmlns="http://www.w3.org/2000/svg"><rect x="-2000" y="-2000" width="5280" height="4720" fill="#fff"/>${B.svg}`;
+  if(kind==="model"){const {segs}=modelSegs(p);for(const g of segs)h+=wireSVG("M"+g.pts.map(q=>q[0].toFixed(1)+" "+q[1].toFixed(1)).join("L"),g.c);}
+  else{for(const w of exam.st.wires)h+=wireSVG(pathD(w.pts),w.c);const deg={};exam.st.wires.forEach(w=>{if(w.a)deg[w.a]=(deg[w.a]||0)+1;if(w.b)deg[w.b]=(deg[w.b]||0)+1;});
+    for(const id in exam.st.joints){const q=exam.st.joints[id];h+=`<circle cx="${q.x}" cy="${q.y}" r="6" fill="#1a1a1a"/>`;}}
+  // 番号は配線・器具・ほかの番号と重ならない場所に置き、接続点から引き出し線を引く
+  const SG=[];modelSegs(p).segs.forEach(g=>{for(let q=0;q+1<g.pts.length;q++)SG.push([g.pts[q],g.pts[q+1]]);});
+  const SHP=[];Object.values(B.compById).forEach(v=>v.shapes.forEach(sh=>SHP.push(sh)));
+  const dSeg=(x,y,a,b)=>{const dx=b[0]-a[0],dy=b[1]-a[1];const L=dx*dx+dy*dy;let t=L?((x-a[0])*dx+(y-a[1])*dy)/L:0;t=Math.max(0,Math.min(1,t));return Math.hypot(a[0]+t*dx-x,a[1]+t*dy-y);};
+  const dShape=(x,y,sh)=>sh.t==="c"?Math.hypot(x-sh.x,y-sh.y)-sh.r:Math.hypot(Math.max(sh.b[0]-x,0,x-sh.b[2]),Math.max(sh.b[1]-y,0,y-sh.b[3]))-(x>sh.b[0]&&x<sh.b[2]&&y>sh.b[1]&&y<sh.b[3]?30:0);
+  const BR=19,placed=[];
+  (joints||[]).forEach((j,k)=>{let best=null,bs=-1e9;
+    for(const R of [36,44,54,66,80,96,114])for(let t=0;t<32;t++){const a=t/32*Math.PI*2;const x=j.x+Math.cos(a)*R,y=j.y+Math.sin(a)*R;
+      let c=1e9;for(const sg of SG)c=Math.min(c,dSeg(x,y,sg[0],sg[1]));for(const sh of SHP)c=Math.min(c,dShape(x,y,sh)+6);
+      for(const q of placed)c=Math.min(c,Math.hypot(q[0]-x,q[1]-y)-BR-4,dSeg(x,y,[q[2],q[3]],[q[0],q[1]])+2);
+      (joints||[]).forEach(o=>{c=Math.min(c,Math.hypot(o.x-x,o.y-y)-4);});
+      const sc=Math.min(c-BR-5,0)*20-R*0.6;if(sc>bs){bs=sc;best=[x,y];}}
+    const [bx,by]=best;placed.push([bx,by,j.x,j.y]);
+    h+=`<line x1="${j.x}" y1="${j.y}" x2="${bx.toFixed(1)}" y2="${by.toFixed(1)}" stroke="#1f5fbf" stroke-width="2.5" stroke-dasharray="5 3"/><circle cx="${j.x}" cy="${j.y}" r="7" fill="#1f5fbf" stroke="#fff" stroke-width="2"/>`;
+    h+=`<g transform="translate(${bx.toFixed(1)},${by.toFixed(1)})"><circle r="${BR}" fill="#1f5fbf" stroke="#fff" stroke-width="3"/><text y="8" text-anchor="middle" font-size="23" font-weight="900" fill="#fff">${k+1}</text></g>`;});
+  return h+"</svg>";}
+function reasonTxt(j){return j.method==="S"?wiresTxt(j)+" → リングスリーブ「"+j.ans.split("・")[0]+"」・刻印「"+j.ans.split("・")[1]+"」":"電線"+(j.n16+j.n20)+"本 → 差込形コネクタ「"+j.ans+"」";}
+function wiresTxt(j){const a=[];if(j.n20)a.push("2.0mm×"+j.n20+"本");if(j.n16)a.push("1.6mm×"+j.n16+"本");return a.join("＋");}
+function showConn(){const p=P[exam.i];const L=jointInfo(p);exam.ans=exam.ans||{};
+  const boxes=p.boxes.map(b=>{const ms=[...new Set(L.filter(j=>j.box===b.id).map(j=>j.method))];return `<li><b>${boxName(p,b.id)}</b>：${ms.length===1?(ms[0]==="S"?"リングスリーブで接続":"差込形コネクタで接続"):"番号ごとに指定（下の各項目を参照）"}</li>`;}).join("");
+  let h=`<div class="ovh"><h2>No.${p.no} 接続方法の解答</h2><button class="hbtn" id="ovBack">複線図を見る</button></div>
+  <p class="lead">施工条件で指定された接続方法に従って、各接続箇所（番号）に使うものを選んでください。<b>リングスリーブ</b>はサイズと刻印、<b>差込形コネクタ</b>は種類を答えます。図は正解の複線図に番号を付けたものです。</p>
+  <div class="panel"><h3>施工条件</h3><div class="cond">${sekouHTML(p)}</div></div>
+  <div class="panel figwrap">${figSVG(p,"model",L,true)}<p class="src" style="margin:6px 0 0">ボックスのまわりを拡大しています。全体は採点結果の「正解例」で確認できます。</p></div>`;
+  L.forEach((j,k)=>{const a=exam.ans[j.id]||{};
+    h+=`<div class="jq" data-id="${j.id}"><div class="t"><span class="num">${k+1}</span>${esc(boxName(p,j.box))}／${esc(j.name)}<span class="mchip ${j.method}">${j.method==="S"?"リングスリーブ":"差込形コネクタ"}</span></div>`;
+    if(j.method==="S")h+=`<div class="opts"><span class="lb">サイズ</span>${["小","中","大"].map(v=>`<button class="opt${a.size===v?" on":""}" data-k="size" data-v="${v}">${v}</button>`).join("")}</div><div class="opts"><span class="lb">刻印</span>${["○","小","中","大"].map(v=>`<button class="opt${a.mark===v?" on":""}" data-k="mark" data-v="${v}">${v}</button>`).join("")}</div>`;
+    else h+=`<div class="opts"><span class="lb">種類</span>${["2本用","3本用","4本用","5本用"].map(v=>`<button class="opt${a.type===v?" on":""}" data-k="type" data-v="${v}">${v}</button>`).join("")}</div>`;
+    h+=`<button class="hintb" data-hint="${k}">ヒント：電線の本数と太さを見る</button><div class="hinttx" id="hint${k}" style="display:none">${wiresTxt(j)}</div></div>`;});
+  h+=`<div class="actions"><button class="bigbtn" id="bGrade">採点する</button></div>`;
+  ovBody.innerHTML=h;ovEl.classList.remove("hide");ovEl.scrollTop=0;
+  ovBody.querySelectorAll(".jq").forEach(q=>q.addEventListener("click",e=>{const b=e.target.closest(".opt");if(b){const id=q.dataset.id;const a=exam.ans[id]=exam.ans[id]||{};a[b.dataset.k]=b.dataset.v;b.parentElement.querySelectorAll(".opt").forEach(x=>x.classList.toggle("on",x===b));saveExam();}
+    const hb=e.target.closest(".hintb");if(hb){const t=document.getElementById("hint"+hb.dataset.hint);t.style.display=t.style.display==="none"?"":"none";}}));
+  document.getElementById("ovBack").addEventListener("click",()=>{ovEl.classList.add("hide");toast("複線図は確定済みです。「解答する」で接続方法の画面に戻ります");});
+  document.getElementById("bGrade").addEventListener("click",()=>{const miss=L.filter(j=>{const a=exam.ans[j.id]||{};return j.method==="S"?!(a.size&&a.mark):!a.type;}).length;
+    const go=()=>{exam.phase="result";saveExam();addHist();showResult();};
+    if(miss)ask(`未回答の接続箇所が <b>${miss}</b> か所あります。<br>このまま採点しますか？`,"採点する",go);else go();});}
+function grade(){const p=P[exam.i];const L=jointInfo(p);let ok=0;const rows=L.map((j,k)=>{const a=exam.ans[j.id]||{};const yours=j.method==="S"?((a.size||"−")+"・"+(a.mark||"−")):(a.type||"−");const good=yours===j.ans;if(good)ok++;return{j,k,yours,good};});return{L,rows,ok,n:L.length};}
+function addHist(){try{const g=grade();const h=JSON.parse(localStorage.getItem(KEY+"hist")||"[]");h.unshift({no:P[exam.i].no,w:exam.wiring.pass?1:0,c:g.ok+"/"+g.n,t:fmtT((exam.end||Date.now())-exam.start),d:Date.now()});localStorage.setItem(KEY+"hist",JSON.stringify(h.slice(0,20)));}catch(e){}}
+function showResult(){const p=P[exam.i];const ex=EXTRA[p.no];const g=grade();const wp=exam.wiring.pass;const all=wp&&g.ok===g.n;
+  let h=`<div class="ovh"><h2>No.${p.no} 採点結果</h2></div>
+  <div class="verd ${all?"ok":"ng"}"><div class="big">${all?"◎ 合格ライン！":"✖ 要復習"}</div><div class="row"><span>複線図：${wp?"○ 正しい":"✖ 誤りあり"}</span><span>接続方法：${g.ok} / ${g.n}</span><span>時間：${fmtT((exam.end||Date.now())-exam.start)}</span></div></div>`;
+  h+=`<div class="panel"><h3>① 複線図の判定</h3>${wp?`<div class="msg ok"><span class="ic">✓</span><span>すべての端子が正しくつながり、色も正しいです。</span></div>`:""}${exam.wiring.msgs.map(m=>`<div class="msg ${m.lv}"><span class="ic">${m.lv==="ng"?"✖":"!"}</span><span>${esc(m.t)}</span></div>`).join("")}</div>`;
+  h+=`<div class="panel"><h3>② 接続方法の答え合わせ</h3>${g.rows.map(r=>`<div class="jq" style="border-color:${r.good?"#bfe5cb":"#f2c4c4"};background:${r.good?"#f6fcf8":"#fff8f8"}"><div class="t"><span class="num" style="background:${r.good?"#17803d":"#b42318"}">${r.k+1}</span>${esc(boxName(p,r.j.box))}／${esc(r.j.name)}<span class="mchip ${r.j.method}">${r.j.method==="S"?"リングスリーブ":"差込形コネクタ"}</span></div>
+  <div style="font-size:14px;margin-top:6px;line-height:1.7"><span class="${r.good?"ok2":"ng2"}">${r.good?"○ 正解":"✖ 不正解"}</span>　あなた：<b>${esc(r.yours)}</b>${r.good?"":`　正解：<b>${esc(r.j.ans)}</b>`}<br><span style="color:#4b5563">${esc(reasonTxt(r.j))}</span></div></div>`).join("")}</div>`;
+  h+=`<div class="panel"><h3>③ 複線図の比較</h3><div class="figs"><div><p class="cap">あなたの複線図</p><div class="figwrap">${figSVG(p,"user")}</div></div><div><p class="cap">正解例（番号は接続箇所）</p><div class="figwrap">${figSVG(p,"model",g.L)}</div><p class="src" style="margin:6px 0 0">電線の色分けは、ホーザン「第二種電工試験の虎」の複線図に合わせています。<a href="https://www.hozan.co.jp/corp/denko2/pg/1no${p.no}/" target="_blank" rel="noopener">ホーザンの複線図を見る</a></p></div></div></div>`;
+  h+=`<div class="panel"><h3>④ 使う材料</h3><div class="mat">${Object.entries(ex.mat).map(([k,v])=>`<div><b>${k}</b><ul>${v.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>`).join("")}</div></div>`;
+  h+=`<div class="panel"><h3>⑤ 解説のポイント</h3><ul style="margin:0;padding-left:18px;font-size:14px;line-height:1.75">${ex.pts.map(x=>`<li>${esc(x)}</li>`).join("")}<li>リングスリーブ：1.6mm×2本は小・○、1.6mm×3〜4本や 2.0mm×1本＋1.6mm×1〜2本は小・小、2.0mm×2本＋1.6mm×1〜3本などは中・中。</li></ul>
+  <p class="src">材料・接続材の数と解説のポイントは、ホーザン「第二種電工試験の虎」候補問題No.${p.no}の解説をもとにしています（<a href="https://www.hozan.co.jp/corp/denko2/pg/1no${p.no}/" target="_blank" rel="noopener">解説ページ</a>）。本番は試験の施工条件に従ってください。</p></div>`;
+  h+=`<div class="actions"><button class="bigbtn" id="bAgain">🎲 次の問題（ランダム）</button><button class="bigbtn sub" id="bPract">この問題を練習モードで開く</button><button class="bigbtn sub" id="bTop">タイトルへ</button></div>`;
+  ovBody.innerHTML=h;ovEl.classList.remove("hide");ovEl.scrollTop=0;
+  document.getElementById("bAgain").addEventListener("click",()=>{newExam();enterExam();});
+  document.getElementById("bPract").addEventListener("click",()=>{const n=P[exam.i].no;exam=null;saveExam();leaveExam();location.hash="no"+n;route();});
+  document.getElementById("bTop").addEventListener("click",()=>{exam=null;saveExam();leaveExam();location.hash="";if(location.hash)history.replaceState(null,"",location.pathname+location.search);route();});}
+document.getElementById("bExam").addEventListener("click",()=>{exam=null;newExam();if(location.hash==="#exam")enterExam();else location.hash="exam";setTimeout(()=>{if(mode==="exam"&&exam&&exam.phase==="draw")openInfo();},150);});
+document.getElementById("bResume").addEventListener("click",()=>{if(location.hash==="#exam")enterExam();else location.hash="exam";});
 /* ============ タイトル画面 ============ */
 const titleEl=document.getElementById("title");
 function statusOf(i){try{if(localStorage.getItem(KEY+"pass_"+P[i].no))return 2;const s=localStorage.getItem(KEY+P[i].no);if(s&&JSON.parse(s).wires.length)return 1;}catch(e){}return 0;}
@@ -992,9 +1369,14 @@ function renderTitle(){const box=document.getElementById("cards");let h="",done=
     h+=`<button class="card" data-i="${i}"><span class="no">No.${p.no}</span><span class="tt">${esc(p.title)}</span><span class="badge b${st}">${bl}</span></button>`;});
   box.innerHTML=h;document.getElementById("progTxt").textContent=`正解済み ${done} / ${P.length}`;document.getElementById("progBar").style.width=(done/P.length*100)+"%";}
 document.getElementById("cards").addEventListener("click",e=>{const c=e.target.closest(".card");if(!c)return;location.hash="no"+P[+c.dataset.i].no;});
-document.getElementById("bMenu").addEventListener("click",()=>{location.hash="";if(location.hash)history.replaceState(null,"",location.pathname+location.search);route();});
-function showTitle(){renderTitle();titleEl.classList.remove("hide");closeSheet();}
-function route(){const m=/^#no(\d{1,2})$/.exec(location.hash);const i=m?P.findIndex(p=>p.no===+m[1]):-1;
+document.getElementById("bMenu").addEventListener("click",()=>{if(mode==="exam")leaveExam();location.hash="";if(location.hash)history.replaceState(null,"",location.pathname+location.search);route();});
+function showTitle(){renderTitle();titleEl.classList.remove("hide");closeSheet();ovEl.classList.add("hide");
+  const ex=loadExam();document.getElementById("bResume").style.display=ex?"":"none";
+  let hs=[];try{hs=JSON.parse(localStorage.getItem(KEY+"hist")||"[]");}catch(e){}
+  document.getElementById("hist").innerHTML=hs.length?"<b style='color:#374151'>最近の試験：</b>"+hs.slice(0,6).map(x=>`<span>No.${x.no} 複線図${x.w?"○":"✖"} 接続${x.c} ${x.t}</span>`).join(""):"";}
+function route(){if(location.hash==="#exam"){enterExam();return;}
+  if(mode==="exam")leaveExam();
+  const m=/^#no(\d{1,2})$/.exec(location.hash);const i=m?P.findIndex(p=>p.no===+m[1]):-1;
   if(i<0){showTitle();return;}titleEl.classList.add("hide");if(i!==pi||!st)setProblem(i);}
 window.addEventListener("hashchange",route);
 sel.addEventListener("change",()=>{location.hash="no"+P[+sel.value].no;});

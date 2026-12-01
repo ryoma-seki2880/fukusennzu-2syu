@@ -306,6 +306,10 @@ const TYPES={
     g+=T(x,y+6,"4",{fs:20,fw:800,a:"middle"});if(c.label)g+=T(x+(c.lx!=null?c.lx:66),y+(c.ly!=null?c.ly:10),c.label,{fs:28});
     return{svg:g,terms:Object.keys(pts).map(k=>({k,x:pts[k][0],y:pts[k][1],lab:k}))}}},
   TB:{name:"端子台",sym:null,draw(c){ // 横一列の端子台（タイムスイッチ・自動点滅器の代用）
+    if(c.vert){const n=c.keys.length,h=n*52+12,w=72,y0=c.y-h/2,x0=c.x-w/2,tx=c.tside==="r"?x0+w:x0;let g=`<rect x="${x0}" y="${y0}" width="${w}" height="${h}" rx="4" fill="#fff" stroke="#1a1a1a" stroke-width="3"/>`;const terms=[];
+      c.keys.forEach((k,i)=>{const ty=y0+32+i*52;terms.push({k:k,x:tx,y:ty,lab:k});g+=TC(tx,ty,8)+T(tx+(c.tside==="r"?-24:24),ty+7,k,{fs:20,fw:700,a:"middle"});});
+      if(c.label)g+=T(c.x+(c.lx!=null?c.lx:0),c.y+(c.ly!=null?c.ly:-h/2-14),c.label,{fs:c.lfs||26,a:"middle"});
+      return{svg:g,terms};}
     const n=c.keys.length,w=n*52+12,x0=c.x-w/2,top=c.side==="b";const ty=top?c.y+26:c.y-26;
     let g=`<rect x="${x0}" y="${c.y-26}" width="${w}" height="52" rx="4" fill="#fff" stroke="#1a1a1a" stroke-width="3"/>`;const terms=[];
     c.keys.forEach((k,i)=>{const tx=x0+32+i*52;terms.push({k:k,x:tx,y:ty,lab:k});g+=TC(tx,ty,8)+T(tx,c.y+(top?-2:14),k,{fs:18,fw:700,a:"middle"});});
@@ -458,12 +462,12 @@ P.push({no:12,loc:[["s2","o1"]],title:"PF管工事（合成樹脂製可とう電
   {n:"スイッチイ→引掛シーリングイ",c:"r",J2:["s1.b"],J1:["c1.b"]},{n:"スイッチロ→ランプレセプタクルロ",c:"r",J2:["s2.b"],J1:["r1.b"]}]});
 
 P.push({no:13,title:"自動点滅器",
- desc:["電源：1φ2W 100V（VVF2.0-2C）→ 左ボックス","スイッチ イ（左ボックスの下）→ ランプレセプタクル イ（右ボックスの上）","自動点滅器 ロ（A 3A、端子台 1・2・3 で代用）は右ボックスの右","屋外灯 ロ（施工省略）は自動点滅器から VVR1.6-2C で直接配線","端子1：非接地側（黒）、端子2：接地側（白）、端子3：屋外灯へ","接地極付コンセント（右ボックスの下）→ 接地極 ED（E1.6 緑、施工省略）"],
+ desc:["電源：1φ2W 100V（VVF2.0-2C）→ 左ボックス","スイッチ イ（左ボックスの下）→ ランプレセプタクル イ（右ボックスの上）","自動点滅器 ロ（A 3A、端子台 1・2・3 で代用、縦向き）は右ボックスの右","屋外灯 ロ（施工省略）は自動点滅器から VVR1.6-2C で直接配線","端子1：非接地側（黒）、端子2：接地側（白）、端子3：屋外灯へ","接地極付コンセント（右ボックスの下）→ 接地極 ED（E1.6 緑、施工省略）"],
  comps:[{t:"SRC",id:"P",ts:[{k:"N",x:150,y:90,lab:"白",fill:0,role:"N"},{k:"L",x:150,y:138,lab:"黒",fill:1,role:"L"}],title:"1φ2W 100V",tx:120,ty:46},
   {t:"SW",id:"s1",x:330,y:620,label:"イ"},{t:"R",id:"r1",x:660,y:62,label:"イ"},{t:"OUT",id:"o1",x:660,y:610,side:"t",e:1},{t:"ED",id:"ed",x:830,y:650},
-  {t:"TB",id:"ab",x:1040,y:300,keys:["1","2","3"],side:"b",label:"A(3A) ロ",lx:-62,ly:-40,lfs:22},{t:"LX",id:"l1",x:1040,y:580,side:"t",label:"ロ"}],
+  {t:"TB",id:"ab",x:1060,y:330,keys:["1","2","3"],vert:1,tside:"l",label:"A(3A) ロ",ly:-98,lfs:22},{t:"LX",id:"l1",x:1040,y:580,side:"t",label:"ロ"}],
  boxes:[JB("J1",330,330),JB("J2",660,330)],omit:[[770,500,350,200]],
- deco:`<text x="1062" y="455" font-size="18" font-weight="700">VVR1.6-2C</text>`,
+ deco:`<text x="1080" y="470" font-size="18" font-weight="700">VVR1.6-2C</text>`,
  nets:[{role:"N",J1:["P.N"],J2:["r1.a","o1.a","ab.2"],direct:[["ab.2","l1.a"]]},{role:"L",J1:["P.L","s1.a"],J2:["ab.1","o1.b"]},
   {n:"スイッチイ→ランプレセプタクルイ",c:"r",J1:["s1.b"],J2:["r1.b"]},{n:"自動点滅器3→屋外灯ロ",c:"k",direct:[["ab.3","l1.b"]]},{role:"E",direct:[["o1.e","ed.e"]]}]});
 
@@ -473,7 +477,7 @@ function bboxOf(c,terms){const x=c.x,y=c.y;let b;
   case"LX":b=[x-30,y-30,x+30,y+30];break;case"FL":b=[x-80,y-38,x+80,y+38];break;case"M":b=[x-34,y-34,x+34,y+34];break;
   case"OUT":b=[x-30,y-24,x+30,y+24];break;case"SW":b=c.h?[x-46,y-88,x+46,y]:[x-39,y-22,x+39,y];break;case"PL":b=[x-38,y-17,x+38,y+17];break;
   case"W3":b=[x-40,y-20,x+40,y+20];break;case"W4":b=[x-40,y-34,x+40,y+34];break;
-  case"TB":{const w=c.keys.length*52+12;b=[x-w/2,y-26,x+w/2,y+26];break;}
+  case"TB":{const L=c.keys.length*52+12;b=c.vert?[x-36,y-L/2,x+36,y+L/2]:[x-L/2,y-26,x+L/2,y+26];break;}
   case"RL":{const L=c.rows.length*2*(c.pitch||48)+24;b=c.vert?[x-43,y-L/2,x+43,y+L/2]:[x-L/2,y-39,x+L/2,y+39];break;}
   case"ED":b=[x-22,y-28,x+22,y+16];break;
   default:{const xs=terms.map(t=>t.x),ys=terms.map(t=>t.y);b=[Math.min(...xs),Math.min(...ys),Math.max(...xs),Math.max(...ys)];}}

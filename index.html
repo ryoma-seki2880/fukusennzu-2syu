@@ -275,8 +275,8 @@ const TYPES={
     return{svg:`<circle cx="${c.x}" cy="${c.y}" r="34" fill="#fff" stroke="#1a1a1a" stroke-width="3.5"/>`+T(c.x,c.y+10,"( )",{fs:26,fw:400,a:"middle"})+p.map(q=>TD(q[0],q[1])).join("")+lab(c,46,12),terms:[{k:"a",x:p[0][0],y:p[0][1]},{k:"b",x:p[1][0],y:p[1][1]}]}}},
   R:{name:"ランプレセプタクル",sym:[["a","b"]],draw(c){const p=side2(c.x,c.y,c.side||"b",42,42,22);
     return{svg:`<circle cx="${c.x}" cy="${c.y}" r="42" fill="#fff" stroke="#1a1a1a" stroke-width="3.5"/>`+T(c.x,c.y+17,"R",{fs:50,fw:400,a:"middle",ff:"Times New Roman,serif"})+p.map(q=>TD(q[0],q[1])).join("")+lab(c,54,14),terms:[{k:"a",x:p[0][0],y:p[0][1]},{k:"b",x:p[1][0],y:p[1][1]}]}}},
-  LX:{name:"照明器具",sym:[["a","b"]],draw(c){const p=side2(c.x,c.y,c.side||"b",30,30,18);const d=21;
-    return{svg:`<circle cx="${c.x}" cy="${c.y}" r="30" fill="#fff" stroke="#1a1a1a" stroke-width="3.5"/><path d="M${c.x-d} ${c.y-d}L${c.x+d} ${c.y+d}M${c.x+d} ${c.y-d}L${c.x-d} ${c.y+d}" stroke="#1a1a1a" stroke-width="3"/>`+p.map(q=>TD(q[0],q[1])).join("")+lab(c,42,12),terms:[{k:"a",x:p[0][0],y:p[0][1]},{k:"b",x:p[1][0],y:p[1][1]}]}}},
+  LX:{name:"屋外灯",sym:[["a","b"]],draw(c){const p=side2(c.x,c.y,c.side||"b",30,30,18);
+    return{svg:`<circle cx="${c.x}" cy="${c.y}" r="30" fill="#fff" stroke="#1a1a1a" stroke-width="3.5"/><circle cx="${c.x}" cy="${c.y}" r="15" fill="none" stroke="#1a1a1a" stroke-width="3"/>`+p.map(q=>TD(q[0],q[1])).join("")+lab(c,42,12),terms:[{k:"a",x:p[0][0],y:p[0][1]},{k:"b",x:p[1][0],y:p[1][1]}]}}},
   FL:{name:"蛍光灯",sym:[["a","b"]],draw(c){const sd=c.side||"t";const p=side2(c.x,c.y,sd,80,24,(sd==="l"||sd==="r")?12:58);
     return{svg:`<rect x="${c.x-80}" y="${c.y-24}" width="160" height="48" fill="#fff" stroke="#1a1a1a" stroke-width="3.5"/><ellipse cx="${c.x}" cy="${c.y}" rx="41" ry="38" fill="#fff" stroke="#1a1a1a" stroke-width="3.5"/>`+p.map(q=>TD(q[0],q[1])).join("")+lab(c,100,12),terms:[{k:"a",x:p[0][0],y:p[0][1]},{k:"b",x:p[1][0],y:p[1][1]}]}}},
   M:{name:"電動機",sym:"all3",draw(c){const s=c.side||"l";let pts;
@@ -311,8 +311,16 @@ const TYPES={
     c.keys.forEach((k,i)=>{const tx=x0+32+i*52;terms.push({k:k,x:tx,y:ty,lab:k});g+=TC(tx,ty,8)+T(tx,c.y+(top?-2:14),k,{fs:18,fw:700,a:"middle"});});
     if(c.label)g+=T(c.x+(c.lx!=null?c.lx:w/2+12),c.y+(c.ly!=null?c.ly:10),c.label,{fs:c.lfs||26});
     return{svg:g,terms}}},
-  RL:{name:"リモコンリレー",sym:"rl",draw(c){ // 6極端子台：イ・イ・ロ・ロ・ハ・ハ を上辺に一列
-    const S=c.pitch||48,n=c.rows.length*2,w=n*S+24,h=78,x0=c.x-w/2,y0=c.y-h/2;let g=`<rect x="${x0}" y="${y0}" width="${w}" height="${h}" rx="5" fill="#fff" stroke="#1a1a1a" stroke-width="3"/>`;const terms=[];
+  RL:{name:"リモコンリレー",sym:"rl",draw(c){ // 6極端子台：イ・イ・ロ・ロ・ハ・ハ を一辺に一列（vert で縦向き）
+    const S=c.pitch||48,n=c.rows.length*2;const terms=[];let g="";
+    if(c.vert){const h=n*S+24,w=86,x0=c.x-w/2,y0=c.y-h/2,tx=c.tside==="l"?x0:x0+w;
+      g+=`<rect x="${x0}" y="${y0}" width="${w}" height="${h}" rx="5" fill="#fff" stroke="#1a1a1a" stroke-width="3"/>`;
+      c.rows.forEach((r,i)=>{const ya=y0+12+S/2+(2*i)*S,yb=ya+S;terms.push({k:r+"a",x:tx,y:ya,lab:r},{k:r+"b",x:tx,y:yb,lab:r});const dx=c.tside==="l"?1:-1;
+        g+=TC(tx,ya,9)+TC(tx,yb,9)+T(tx+dx*58,(ya+yb)/2+9,r,{fs:26,a:"middle"})+`<path d="M${tx+dx*14} ${ya}H${tx+dx*26}V${yb}H${tx+dx*14}" fill="none" stroke="#1a1a1a" stroke-width="2"/>`;
+        if(i>0)g+=`<path d="M${x0+8} ${ya-S/2}H${x0+w-8}" stroke="#9aa0a8" stroke-width="2"/>`;});
+      if(c.label)g+=T(c.x+(c.lx!=null?c.lx:0),c.y+(c.ly!=null?c.ly:-h/2-14),c.label,{fs:20,fw:700,a:"middle"});
+      return{svg:g,terms};}
+    const w=n*S+24,h=78,x0=c.x-w/2,y0=c.y-h/2;g=`<rect x="${x0}" y="${y0}" width="${w}" height="${h}" rx="5" fill="#fff" stroke="#1a1a1a" stroke-width="3"/>`;
     c.rows.forEach((r,i)=>{const xa=x0+12+S/2+(2*i)*S,xb=xa+S;terms.push({k:r+"a",x:xa,y:y0,lab:r},{k:r+"b",x:xb,y:y0,lab:r});
       g+=TC(xa,y0,9)+TC(xb,y0,9)+T((xa+xb)/2,y0+52,r,{fs:26,a:"middle"})+`<path d="M${xa} ${y0+14}V${y0+26}H${xb}V${y0+14}" fill="none" stroke="#1a1a1a" stroke-width="2"/>`;
       if(i>0)g+=`<path d="M${xa-S/2} ${y0+8}V${y0+h-8}" stroke="#9aa0a8" stroke-width="2"/>`;});
@@ -372,13 +380,13 @@ P.push({no:4,loc:[["s1","o1"]],title:"単相100V＋三相200V（電動機）",
   {role:"R",J1:["Q.R","m1.u"]},{role:"S",J1:["Q.S","m1.v","pl.a"]},{role:"T",J1:["Q.T","m1.w","pl.b"]}]});
 
 P.push({no:5,loc:[["s1","s2","o1"]],title:"単相3線 100V／200V",
- desc:["100V：配線用遮断器 B（施工省略）→ VVF2.0-2C → ボックス","スイッチ イ → 蛍光灯 イ（施工省略）、スイッチ ロ → ランプレセプタクル ロ","コンセント（100V）はスイッチと同じ位置","200V：漏電遮断器 BE（施工省略、対地電圧150V以下）→ VVF2.0-3C → 20A250V 接地極付コンセント","ジョイントボックスは1か所"],
- comps:[{t:"SRC",id:"P",ts:[{k:"N",x:150,y:150,lab:"N",fill:0,role:"N"},{k:"L",x:150,y:196,lab:"L",fill:1,role:"L"}],title:"B 100V",tx:110,ty:108},
-  {t:"SRC",id:"Q",ts:[{k:"X",x:150,y:300,lab:"200V",fill:1,role:"X"},{k:"Y",x:150,y:346,lab:"200V",fill:0,role:"Y"},{k:"E",x:150,y:410,lab:"ET",fill:0,role:"E"}],title:"BE 200V",tx:110,ty:258},
-  {t:"OUT",id:"o2",x:330,y:600,side:"t",e:1,txt:"20A250V"},
-  {t:"R",id:"r1",x:470,y:440,side:"t",label:"ロ"},{t:"SW",id:"s1",x:700,y:430,label:"イ"},{t:"SW",id:"s2",x:700,y:510,label:"ロ"},{t:"OUT",id:"o1",x:700,y:620,side:"t"},
-  {t:"FL",id:"f1",x:1040,y:200,side:"l",label:"イ"}],
- boxes:[JB("J1",700,200,100)],omit:[[60,60,150,380],[935,130,210,140]],
+ desc:["100V：配線用遮断器 B（施工省略）→ VVF2.0-2C → ボックス","ボックスの右 → 蛍光灯 イ（施工省略）、左下 → ランプレセプタクル ロ","ボックスの下：スイッチ イ・ロ とコンセント（同じ位置）","スイッチ イ → 蛍光灯 イ、スイッチ ロ → ランプレセプタクル ロ","200V：漏電遮断器 BE（施工省略、対地電圧150V以下）→ VVF2.0-3C（黒・白・緑）→ 20A250V 接地極付コンセント（緑は BE の接地端子 ET へ）","ジョイントボックスは1か所"],
+ comps:[{t:"SRC",id:"P",ts:[{k:"N",x:150,y:170,lab:"N",fill:0,role:"N"},{k:"L",x:150,y:216,lab:"L",fill:1,role:"L"}],title:"B 100V",tx:110,ty:128},
+  {t:"SRC",id:"Q",ts:[{k:"X",x:150,y:320,lab:"200V",fill:1,role:"X"},{k:"Y",x:150,y:366,lab:"200V",fill:0,role:"Y"},{k:"E",x:150,y:430,lab:"ET",fill:0,role:"E"}],title:"BE 200V",tx:110,ty:278},
+  {t:"OUT",id:"o2",x:420,y:560,side:"t",e:1,txt:"20A250V"},
+  {t:"R",id:"r1",x:580,y:470,side:"t",label:"ロ"},{t:"SW",id:"s1",x:720,y:470,label:"イ"},{t:"SW",id:"s2",x:720,y:545,label:"ロ"},{t:"OUT",id:"o1",x:720,y:645,side:"t"},
+  {t:"FL",id:"f1",x:1050,y:450,side:"t",label:"イ"}],
+ boxes:[JB("J1",720,200,100)],omit:[[60,80,150,380],[945,375,220,150]],
  nets:[{role:"N",J1:["P.N","f1.a","r1.a","o1.a"]},{role:"L",J1:["P.L","s1.a","s2.a","o1.b"]},
   {n:"スイッチイ→蛍光灯イ",c:"r",J1:["s1.b","f1.b"]},{n:"スイッチロ→ランプレセプタクルロ",c:"w",J1:["s2.b","r1.b"]},
   {role:"X",n:"200V（1）",c:"k",direct:[["Q.X","o2.a"]]},{role:"Y",n:"200V（2）",c:"w",direct:[["Q.Y","o2.b"]]},{role:"E",direct:[["Q.E","o2.e"]]}]});
@@ -393,8 +401,8 @@ P.push({no:6,title:"3路スイッチ・露出形コンセント",
   {n:"返り線（左3路0→引掛シーリング）",c:"r",J1:["wa.0","c1.b","c2.b"]},{n:"渡り線1",c:"w",J1:["wa.1"],J2:["wb.1"]},{n:"渡り線3",c:"r",J1:["wa.3"],J2:["wb.3"]}]});
 
 P.push({no:7,title:"3路スイッチ＋4路スイッチ",
- desc:["電源：1φ2W 100V（VVF2.0-2C）","3路 イ・4路 イ・3路 イ で ランプレセプタクル イ ×2 を3か所点滅（右上は施工省略）","電源 L → 左3路の 0","左3路 1・3 → 4路 2・4、4路 1・3 → 右3路 1・3","右3路の 0 → ランプレセプタクル","左：VVF用ジョイントボックス、右：アウトレットボックス"],
- comps:[{t:"SRC",id:"P",ts:[{k:"N",x:150,y:90,lab:"白",fill:0,role:"N"},{k:"L",x:150,y:138,lab:"黒",fill:1,role:"L"}],title:"1φ2W 100V",tx:120,ty:46},
+ desc:["電源：1φ2W 100V（上から VVF2.0-2C → 左ボックス）","3路 イ・4路 イ・3路 イ で ランプレセプタクル イ ×2 を3か所点滅（右上は施工省略）","左ボックスの下：3路 イ、右ボックスの下：4路 イ、右ボックスの右：右上のランプレセプタクルと右下の3路 イ","電源 L → 左3路の 0","左3路 1・3 → 4路 2・4、4路 1・3 → 右3路 1・3","右3路の 0 → ランプレセプタクル","左：VVF用ジョイントボックス、右：アウトレットボックス"],
+ comps:[{t:"SRC",id:"P",ts:[{k:"N",x:290,y:70,lab:"白",fill:0,role:"N"},{k:"L",x:400,y:70,lab:"黒",fill:1,role:"L"}],title:"1φ2W 100V（VVF2.0-2C）",tx:345,ty:30},
   {t:"R",id:"r1",x:660,y:62,label:"イ"},{t:"R",id:"r2",x:980,y:62,label:"イ"},
   {t:"W3",id:"wa",x:330,y:600,label:"イ",ly:62,lx:-10},{t:"W4",id:"w4",x:660,y:600,label:"イ",ly:62,lx:-10},{t:"W3",id:"wb",x:980,y:600,label:"イ",ly:62,lx:-10}],
  boxes:[JB("J1",330,340),OB("J2",660,340)],omit:[[910,10,150,110]],
@@ -404,10 +412,10 @@ P.push({no:7,title:"3路スイッチ＋4路スイッチ",
   {n:"返り線（右3路0→ランプレセプタクル）",c:"k",J2:["wb.0","r1.b","r2.b"]}]});
 
 P.push({no:8,title:"リモコンリレー",
- desc:["電源：1φ2W 100V（B・変圧器は施工省略）→ VVR2.0-2C → アウトレットボックス","リモコンリレー イ・ロ・ハ（6極端子台で代用）","イ → 引掛シーリング(丸)、ロ → ランプレセプタクル、ハ → 引掛シーリング(角)（施工省略）","リモコンスイッチ（●R）は施工省略","非接地側（黒）は各リレーの片側へ、もう片側から器具へ"],
- comps:[SRC2({title:"1φ2W 100V（B）"}),{t:"ceilM",id:"c1",x:1080,y:110,side:"l",label:"イ"},{t:"R",id:"r1",x:1080,y:330,side:"l",label:"ロ"},{t:"ceilK",id:"c3",x:760,y:600,side:"t",label:"ハ"},
-  {t:"RL",id:"rl",x:470,y:480,rows:["イ","ロ","ハ"],label:"リモコンリレー（6極端子台で代用）"}],
- boxes:[OB("J1",760,250,125)],omit:[[680,545,170,110],[60,560,170,140]],
+ desc:["電源：1φ2W 100V（B・変圧器は施工省略）→ VVR2.0-2C → アウトレットボックス","リモコンリレー イ・ロ・ハ（6極端子台で代用、縦向き：イ・イ・ロ・ロ・ハ・ハ）","イ → 引掛シーリング(丸)、ロ → ランプレセプタクル、ハ → 引掛シーリング(角)（施工省略）","リモコンスイッチ（●R）は施工省略","非接地側（黒）は各リレーの片側へ、もう片側から器具へ"],
+ comps:[SRC2({title:"1φ2W 100V（B）",yN:150,yL:198,ty:106}),{t:"ceilM",id:"c1",x:1080,y:110,side:"l",label:"イ"},{t:"R",id:"r1",x:1080,y:330,side:"l",label:"ロ"},{t:"ceilK",id:"c3",x:800,y:610,side:"t",label:"ハ"},
+  {t:"RL",id:"rl",x:500,y:480,rows:["イ","ロ","ハ"],vert:1,tside:"r",pitch:42,label:"リモコンリレー",ly:170}],
+ boxes:[OB("J1",780,250,115)],omit:[[715,555,180,110],[60,560,170,140]],
  deco:`<g>${[0,1,2].map(i=>`<circle cx="100" cy="${590+i*40}" r="12" fill="#1a1a1a"/>`).join("")}${["イ","ロ","ハ"].map((s,i)=>`<text x="122" y="${598+i*40}" font-size="21" font-weight="800">R ${s}</text>`).join("")}<text x="145" y="552" font-size="16" font-weight="700" text-anchor="middle">リモコンスイッチ</text></g>`,
  nets:[{role:"N",J1:["P.N","c1.a","r1.a","c3.a"]},{role:"L",J1:["P.L","rl.イa","rl.ロa","rl.ハa"]},
   {n:"リレーイ→引掛シーリング(丸)イ",c:"w",J1:["rl.イb","c1.b"]},{n:"リレーロ→ランプレセプタクルロ",c:"w",J1:["rl.ロb","r1.b"]},{n:"リレーハ→引掛シーリング(角)ハ",c:"w",J1:["rl.ハb","c3.b"]}]});
@@ -450,13 +458,14 @@ P.push({no:12,loc:[["s2","o1"]],title:"PF管工事（合成樹脂製可とう電
   {n:"スイッチイ→引掛シーリングイ",c:"r",J2:["s1.b"],J1:["c1.b"]},{n:"スイッチロ→ランプレセプタクルロ",c:"r",J2:["s2.b"],J1:["r1.b"]}]});
 
 P.push({no:13,title:"自動点滅器",
- desc:["電源：1φ2W 100V（VVF2.0-2C）","スイッチ イ → ランプレセプタクル イ","自動点滅器 ロ（A 3A、端子台 1・2・3 で代用）→ 屋外灯 ロ（施工省略、VVR1.6-2C）","端子1：非接地側（黒）、端子2：接地側（白）、端子3：負荷","接地極付コンセント → 接地極 ED（E1.6 緑、施工省略）"],
+ desc:["電源：1φ2W 100V（VVF2.0-2C）→ 左ボックス","スイッチ イ（左ボックスの下）→ ランプレセプタクル イ（右ボックスの上）","自動点滅器 ロ（A 3A、端子台 1・2・3 で代用）は右ボックスの右","屋外灯 ロ（施工省略）は自動点滅器から VVR1.6-2C で直接配線","端子1：非接地側（黒）、端子2：接地側（白）、端子3：屋外灯へ","接地極付コンセント（右ボックスの下）→ 接地極 ED（E1.6 緑、施工省略）"],
  comps:[{t:"SRC",id:"P",ts:[{k:"N",x:150,y:90,lab:"白",fill:0,role:"N"},{k:"L",x:150,y:138,lab:"黒",fill:1,role:"L"}],title:"1φ2W 100V",tx:120,ty:46},
   {t:"SW",id:"s1",x:330,y:620,label:"イ"},{t:"R",id:"r1",x:660,y:62,label:"イ"},{t:"OUT",id:"o1",x:660,y:610,side:"t",e:1},{t:"ED",id:"ed",x:830,y:650},
-  {t:"TB",id:"ab",x:1030,y:230,keys:["1","2","3"],side:"b",label:"A(3A) ロ",lx:-60,ly:-40,lfs:22},{t:"LX",id:"l1",x:1030,y:560,side:"t",label:"ロ"}],
- boxes:[JB("J1",330,330),JB("J2",660,330)],omit:[[770,490,330,200]],
- nets:[{role:"N",J1:["P.N"],J2:["r1.a","o1.a","ab.2","l1.a"]},{role:"L",J1:["P.L","s1.a"],J2:["ab.1","o1.b"]},
-  {n:"スイッチイ→ランプレセプタクルイ",c:"r",J1:["s1.b"],J2:["r1.b"]},{n:"自動点滅器3→屋外灯ロ",c:"r",J2:["ab.3","l1.b"]},{role:"E",direct:[["o1.e","ed.e"]]}]});
+  {t:"TB",id:"ab",x:1040,y:300,keys:["1","2","3"],side:"b",label:"A(3A) ロ",lx:-62,ly:-40,lfs:22},{t:"LX",id:"l1",x:1040,y:580,side:"t",label:"ロ"}],
+ boxes:[JB("J1",330,330),JB("J2",660,330)],omit:[[770,500,350,200]],
+ deco:`<text x="1062" y="455" font-size="18" font-weight="700">VVR1.6-2C</text>`,
+ nets:[{role:"N",J1:["P.N"],J2:["r1.a","o1.a","ab.2"],direct:[["ab.2","l1.a"]]},{role:"L",J1:["P.L","s1.a"],J2:["ab.1","o1.b"]},
+  {n:"スイッチイ→ランプレセプタクルイ",c:"r",J1:["s1.b"],J2:["r1.b"]},{n:"自動点滅器3→屋外灯ロ",c:"k",direct:[["ab.3","l1.b"]]},{role:"E",direct:[["o1.e","ed.e"]]}]});
 
 /* ============ 問題の展開 ============ */
 function bboxOf(c,terms){const x=c.x,y=c.y;let b;
@@ -465,7 +474,7 @@ function bboxOf(c,terms){const x=c.x,y=c.y;let b;
   case"OUT":b=[x-30,y-24,x+30,y+24];break;case"SW":b=c.h?[x-46,y-88,x+46,y]:[x-39,y-22,x+39,y];break;case"PL":b=[x-38,y-17,x+38,y+17];break;
   case"W3":b=[x-40,y-20,x+40,y+20];break;case"W4":b=[x-40,y-34,x+40,y+34];break;
   case"TB":{const w=c.keys.length*52+12;b=[x-w/2,y-26,x+w/2,y+26];break;}
-  case"RL":{const w=c.rows.length*2*(c.pitch||48)+24;b=[x-w/2,y-39,x+w/2,y+39];break;}
+  case"RL":{const L=c.rows.length*2*(c.pitch||48)+24;b=c.vert?[x-43,y-L/2,x+43,y+L/2]:[x-L/2,y-39,x+L/2,y+39];break;}
   case"ED":b=[x-22,y-28,x+22,y+16];break;
   default:{const xs=terms.map(t=>t.x),ys=terms.map(t=>t.y);b=[Math.min(...xs),Math.min(...ys),Math.max(...xs),Math.max(...ys)];}}
   return b;}
@@ -621,7 +630,7 @@ function routeAll(segs,B,ctx){
       else out.push([C[k][0]+(n1[0]+n2[0])*o,C[k][1]+(n1[1]+n2[1])*o]);}
     return out;};
   // 区画（器具位置またはボックス）の情報
-  const locBox={};for(const t of T){const L=ctx.loc(t.id);let bb=B.compById[t.comp].bb;if(B.compById[t.comp].c.t==="RL"){const S=(B.compById[t.comp].c.pitch||48);bb=[t.x-S*0.6,bb[1],t.x+S*0.6,bb[3]];}const r=locBox[L]=locBox[L]||[1e9,1e9,-1e9,-1e9];r[0]=Math.min(r[0],bb[0]);r[1]=Math.min(r[1],bb[1]);r[2]=Math.max(r[2],bb[2]);r[3]=Math.max(r[3],bb[3]);}
+  const locBox={};for(const t of T){const L=ctx.loc(t.id);let bb=B.compById[t.comp].bb;if(B.compById[t.comp].c.t==="RL"){const cc=B.compById[t.comp].c,S=(cc.pitch||48);bb=cc.vert?[bb[0],t.y-S*0.6,bb[2],t.y+S*0.6]:[t.x-S*0.6,bb[1],t.x+S*0.6,bb[3]];}const r=locBox[L]=locBox[L]||[1e9,1e9,-1e9,-1e9];r[0]=Math.min(r[0],bb[0]);r[1]=Math.min(r[1],bb[1]);r[2]=Math.max(r[2],bb[2]);r[3]=Math.max(r[3],bb[3]);}
   const sideInfo=sd=>{if(sd.box){const b=ctx.boxes.find(x=>x.id===sd.box);return{kind:"box",cx:b.x,cy:b.y,b};}const r=locBox[sd.loc];return{kind:"loc",cx:(r[0]+r[2])/2,cy:(r[1]+r[3])/2,r};};
   const domDir=(dx,dy)=>Math.abs(dx)>=Math.abs(dy)?[Math.sign(dx)||1,0]:[0,Math.sign(dy)||1];
   const sideUse={};// ボックスの同じ辺に入るケーブルは、辺に沿って位置をずらす
@@ -691,7 +700,7 @@ function routeAll(segs,B,ctx){
 
 // 単線図（ケーブルの通り道）：ボックスと器具を1本の線で結び、心線数を表示
 function miniSVG(p){if(p._mini)return p._mini;const B=build(p);const {segs,loc}=modelSegs(p);
-  const LB={};for(const id in B.terms){const t=B.terms[id];const L=loc(id);let bb=B.compById[t.comp].bb;if(B.compById[t.comp].c.t==="RL"){const S=48;bb=[t.x-S*0.6,bb[1],t.x+S*0.6,bb[3]];}
+  const LB={};for(const id in B.terms){const t=B.terms[id];const L=loc(id);let bb=B.compById[t.comp].bb;if(B.compById[t.comp].c.t==="RL"){const cc=B.compById[t.comp].c,S=cc.pitch||48;bb=cc.vert?[bb[0],t.y-S*0.6,bb[2],t.y+S*0.6]:[t.x-S*0.6,bb[1],t.x+S*0.6,bb[3]];}
     const r=LB[L]=LB[L]||[1e9,1e9,-1e9,-1e9];r[0]=Math.min(r[0],bb[0]);r[1]=Math.min(r[1],bb[1]);r[2]=Math.max(r[2],bb[2]);r[3]=Math.max(r[3],bb[3]);}
   const side=sd=>{if(sd.box){const b=p.boxes.find(x=>x.id===sd.box);return{box:1,x:b.x,y:b.y};}const r=LB[sd.loc];return{box:0,r,key:sd.loc,x:(r[0]+r[2])/2,y:(r[1]+r[3])/2};};
   const tside={};for(const id in B.terms){const t=B.terms[id];const c=B.compById[t.comp];const L=c.c.t==="RL"?t.comp:loc(id);const bb=c.bb;const sd=Math.abs(t.y-bb[1])<3?"t":Math.abs(t.y-bb[3])<3?"b":Math.abs(t.x-bb[0])<3?"l":Math.abs(t.x-bb[2])<3?"r":"?";tside[L]=tside[L]===undefined?sd:(tside[L]===sd?sd:"?");}
@@ -700,7 +709,7 @@ function miniSVG(p){if(p._mini)return p._mini;const B=build(p);const {segs,loc}=
   // 同じ2か所を結ぶケーブルは1本の線にまとめる（例：リレー3個→2C×3）
   const dk=sd=>sd.box?sd.box:(sd.loc.indexOf("_")>0&&B.compById[sd.loc.split("_")[0]]&&B.compById[sd.loc.split("_")[0]].c.t==="RL"?sd.loc.split("_")[0]:sd.loc);
   const groups={};for(const k in cabs){const ws=cabs[k];const a=dk(ws[0].sa),b=dk(ws[0].sb);const gk=[a,b].sort().join("~");(groups[gk]=groups[gk]||{ws:[],cnt:[],sa:ws[0].sa,sb:ws[0].sb}).ws.push(...ws);
-    const isE=ws.every(w=>p.nets[w.net].role==="E");groups[gk].cnt.push(isE?"E":ws.filter(w=>p.nets[w.net].role!=="E").length);}
+    const isE=ws.every(w=>p.nets[w.net].role==="E");groups[gk].cnt.push(isE?"E":ws.length);}
   const fixSide=(sd)=>{const k=dk(sd);if(sd.box||k===sd.loc)return sd;// リレーは器具全体の中心から
     return{loc:k,rl:1};};
   for(const g in groups){const G=groups[g];G.sa=fixSide(G.sa);G.sb=fixSide(G.sb);}
